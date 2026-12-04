@@ -511,7 +511,7 @@ function logPage(b,d,p){
     /* primeiro registro: guarda o ponto de partida para poder distribuir as páginas */
     if(b.inicio&&b.inicio<=d)m.set(addD(b.inicio,-1),{d:addD(b.inicio,-1),p:0});
     const old=b.pagAtual||0;
-    if(old>0&&old!==p){let g=b.u?ds(new Date(b.u)):null;if(!g||g>=d)g=addD(d,-1);if(b.inicio&&g<b.inicio)g=b.inicio;m.set(g,{d:g,p:old,s:1})}
+    if(old>0&&old!==p){let g=b.u?ds(new Date(b.u)):today();if(p>old){if(g>=d)g=addD(d,-1);if(b.inicio&&g<b.inicio)g=b.inicio}else if(g<=d)g=today()>d?today():null;if(g)m.set(g,{d:g,p:old,s:g!==today()?1:0})}
   }
   m.set(d,{d,p});
   b.log=[...m.values()].sort((x,y)=>x.d<y.d?-1:1);syncAtual(b);
