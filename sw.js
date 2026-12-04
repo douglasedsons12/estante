@@ -1,6 +1,6 @@
 // Service worker: deixa o site instalável e abre mesmo sem internet (com os últimos dados salvos no aparelho).
-const CACHE = 'estante-v1';
-const BASE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png'];
+const CACHE = 'estante-v2';
+const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
