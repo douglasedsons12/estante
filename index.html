@@ -120,7 +120,7 @@ main>section:first-of-type{padding-top:8px}
 <style>
 #vLeituras h2.sec{font-size:30px;margin:30px 0 4px}
 #vLeituras p.secp{margin:0 0 14px;color:var(--mute)}
-.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.goals{display:grid;grid-template-columns:minmax(0,520px);gap:12px}
 .goals .bar{margin:10px 0 6px}
 .goals input{width:96px}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
@@ -203,18 +203,6 @@ main>section:first-of-type{padding-top:8px}
       <div class="bar"><i id="gBar" style="width:0"></i></div>
       <div class="lab" id="gTxt"></div>
       <div class="row" style="margin-top:10px"><label class="lab" for="metaAno">Minha meta</label><input id="metaAno" type="number" min="0" step="1" inputmode="numeric" placeholder="ex.: 15"></div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:22px">Na vida toda</h3>
-      <div class="row" style="align-items:baseline;margin-top:8px"><span class="big" id="vLidos">0</span><span class="lab" id="vDe"></span></div>
-      <div class="bar"><i id="vBar" style="width:0"></i></div>
-      <div class="lab" id="vTxt"></div>
-      <div class="row" style="margin-top:10px"><label class="lab" for="metaVida">Meta da vida</label><input id="metaVida" type="number" min="0" step="1" inputmode="numeric" placeholder="ex.: 300"></div>
-    </div>
-    <div class="card">
-      <h3 style="font-size:22px">Fila da estante</h3>
-      <div class="row" style="align-items:baseline;margin-top:8px"><span class="big" id="fila">0</span><span class="lab">livros meus esperando</span></div>
-      <div class="lab" id="filaTxt" style="margin-top:8px"></div>
     </div>
   </div>
 
@@ -464,13 +452,7 @@ function renderGoals(){
     else t=`Faltam ${f} para a meta.`}
   $('gTxt').textContent=t;
   const lidos=S.books.filter(b=>b.lido).length,mv=S.metas.vida||0;
-  $('vLidos').textContent=lidos;$('vDe').textContent=mv?`de ${mv} livros`:'livros lidos';
-  $('vBar').style.width=mv?Math.min(100,Math.round(lidos/mv*100))+'%':'0';
-  if(document.activeElement!==$('metaVida'))$('metaVida').value=mv||'';
-  $('vTxt').textContent=mv?`${Math.round(lidos/mv*100)}% do caminho${mv>lidos?`, faltam ${mv-lidos}`:''}.`:'Quantos livros você quer ler na vida?';
   const fila=S.books.filter(b=>b.tenho&&!b.lido).length,ritmoAno=S.books.filter(b=>b.anoLeitura===thisYear).length||S.books.filter(b=>b.anoLeitura===thisYear-1).length;
-  $('fila').textContent=fila;
-  $('filaTxt').textContent=ritmoAno?`No ritmo de ${ritmoAno} livros por ano, você leva cerca de ${nf.format(fila/ritmoAno)} anos para ler tudo o que já tem (sem comprar mais nenhum).`:'';
 }
 function renderLidos(){
   const lidos=S.books.filter(b=>b.lido),by=new Map();
@@ -521,7 +503,6 @@ function renderAnalise(){
   const gAno={};S.books.filter(b=>b.anoLeitura===thisYear).forEach(b=>{gAno[b.genero]=(gAno[b.genero]||0)+1});
   const topAno=Object.entries(gAno).sort((a,b)=>b[1]-a[1])[0];if(topAno&&gs.length&&topAno[0]!==gs[0][0])ins.push(`Em ${thisYear} o destaque mudou para ${topAno[0]} (${topAno[1]} livros).`);
   const meusGen={};S.books.filter(b=>b.tenho&&!b.lido).forEach(b=>{meusGen[b.genero]=(meusGen[b.genero]||0)+1});
-  const topFila=Object.entries(meusGen).sort((a,b)=>b[1]-a[1])[0];if(topFila)ins.push(`A maior parte da fila é de ${topFila[0]}: ${topFila[1]} livros seus ainda não lidos.`);
   const dur=lidos.filter(b=>b.inicio&&b.fim).map(b=>dayDiff(parseD(b.inicio),parseD(b.fim))+1);
   if(dur.length)ins.push(`Você leva em média ${Math.round(dur.reduce((a,b)=>a+b,0)/dur.length)} dias para terminar um livro (${dur.length} com datas registradas).`);
   const pags=lidos.filter(b=>b.pagTotal||b.paginas).map(b=>b.pagTotal||b.paginas);
@@ -538,7 +519,7 @@ function renderAnalise(){
 }
 function render(){
   const meus=S.books.filter(b=>b.tenho),lidos=S.books.filter(b=>b.lido).length,lendo=S.books.filter(b=>b.lendo).length;
-  $('sub').textContent=`${meus.length} livros na estante · ${lidos} lidos na vida${lendo?` · ${lendo} em leitura`:''}`;
+  $('sub').textContent=`${meus.length} livros na estante · ${lidos} lidos${lendo?` · ${lendo} em leitura`:''}`;
   $('foot').textContent=`${S.books.length} livros cadastrados no total.`;
   $('generos').innerHTML=[...new Set(S.books.map(b=>b.genero).filter(Boolean))].sort().map(g=>`<option value="${esc(g)}">`).join('');
   renderAcervo();renderGoals();renderReading();renderLidos();renderRevs();renderWish();renderAnalise();
@@ -692,7 +673,6 @@ $('q').addEventListener('input',renderAcervo);
 $('grp').addEventListener('change',renderAcervo);
 $('ano').addEventListener('change',renderGoals);
 $('metaAno').addEventListener('input',()=>{const v=num($('metaAno').value),y=+$('ano').value;if(v)S.metas.anual[y]=v;else delete S.metas.anual[y];renderGoals();renderAnalise();save()});
-$('metaVida').addEventListener('input',()=>{S.metas.vida=num($('metaVida').value);renderGoals();save()});
 $('btnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('btnCopy').textContent='Backup copiado'}catch(e){$('restore').value=JSON.stringify(S);$('restore').closest('details').open=true;$('restMsg').textContent='Copie o texto da caixa acima.'}setTimeout(()=>$('btnCopy').textContent='Copiar backup',2500)});
 $('btnRestore').addEventListener('click',()=>{try{const d=JSON.parse($('restore').value);if(!Array.isArray(d.books))throw 0;S={v:2,books:d.books,metas:d.metas||{anual:{},vida:null}};render();save();$('restMsg').textContent=`Restaurado: ${d.books.length} livros.`;$('restore').value=''}catch(e){$('restMsg').textContent='Esse texto não parece um backup da estante.'}});
 $('restore').addEventListener('input',()=>$('restMsg').textContent='');
