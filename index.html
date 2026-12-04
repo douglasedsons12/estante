@@ -138,10 +138,10 @@ main>section:first-of-type{padding-top:8px}
 .uline:focus{border-bottom-color:var(--red);outline:0}
 select.uline{width:auto;padding-right:20px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpis>div{padding:28px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.kpis>div{padding:28px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start;gap:22px}
 .kpis>div:first-child{border-left:0}
-.kpis b{font-size:clamp(34px,3.6vw,46px);display:block}
-.kpis small{font-size:13px;color:var(--mute)}
+.kpis b{font-size:clamp(34px,3.6vw,46px);display:block;height:1em;line-height:1}
+.kpis small{display:block;font-size:13px;line-height:1.35;color:var(--mute);margin-top:10px;min-height:2.7em}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.goal{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.kpis>div:first-child{padding-left:0}}
 @media(max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div:nth-child(3){border-left:0;padding-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--line)}.goal{grid-template-columns:96px minmax(0,1fr);gap:18px}.ring,.ring svg{width:96px!important;height:96px!important}.ring .rt b{font-size:34px}}
 .shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:44px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -187,6 +187,33 @@ select.uline{width:auto;padding-right:20px}
 .ghostbtn{border:0;background:none;color:var(--red);padding:0;min-height:32px;font-weight:600}
 .prev{font-size:13px;color:var(--mute);margin:10px 0 0}
 @media(max-width:520px){.rd{grid-template-columns:80px minmax(0,1fr);gap:16px;padding:16px}.rd .cv{width:80px;height:120px}.rd h3{font-size:23px}.adj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* calendario */
+.cal{border-top:2px solid var(--ink);padding-top:20px}
+.calsc{overflow-x:auto;padding-bottom:6px}
+.calg{display:grid;grid-template-columns:28px repeat(var(--w),minmax(11px,1fr));grid-template-rows:18px repeat(7,auto);gap:3px;min-width:700px}
+.calg .m{font-size:11px;color:var(--mute);grid-row:1;white-space:nowrap}
+.calg .wd{font-size:10px;color:var(--mute);grid-column:1;align-self:center}
+.calg .c{aspect-ratio:1;border-radius:2px;background:#f1efef}
+.calg .c.l1{background:#f8c7cf}.calg .c.l2{background:#ec8b9b}.calg .c.l3{background:#d6425b}.calg .c.l4{background:#9e0b24}
+.calg .c.fut{background:transparent;outline:1px dashed var(--line);outline-offset:-1px}
+.calg .c.e{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 1.2px,transparent 1.2px 3.5px)}
+.calg .c:hover{outline:1.5px solid var(--ink);outline-offset:0}
+.calfoot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12px;color:var(--mute)}
+.scale{display:flex;align-items:center;gap:3px}
+.scale i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.calsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:18px}
+.calsum div{padding:4px 18px 16px;border-left:1px solid var(--line)}
+.calsum div:first-child{border-left:0;padding-left:0}
+.calsum b{font-size:30px;display:block;margin-top:6px}
+.calsum small{font-size:12px;color:var(--mute)}
+@media(max-width:620px){.calsum{grid-template-columns:repeat(2,minmax(0,1fr))}.calsum div:nth-child(3){border-left:0;padding-left:0}}
+/* padroes */
+.pats{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.pats li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pats li .eb{color:var(--red)}
+.pats li p{margin:0;font-size:17px}
+.pats li p small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+@media(max-width:620px){.pats li{grid-template-columns:minmax(0,1fr);gap:4px}}
 /* paginas por dia */
 .ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -299,6 +326,13 @@ select.uline{width:auto;padding-right:20px}
   <div class="shead"><div><h2>Páginas por dia</h2><p id="pdTxt">Escolha um livro para ver o seu progresso nele, ou veja todos juntos.</p></div>
     <div class="ctl"><select id="pdBook" class="uline" aria-label="Livro"></select><div class="seg" id="pdPer" role="group" aria-label="Período"><button type="button" data-p="7">7 dias</button><button type="button" data-p="30" aria-pressed="true">30 dias</button><button type="button" data-p="90">90 dias</button><button type="button" data-p="0">Tudo</button></div></div></div>
   <div id="pdWrap"></div>
+
+  <div class="shead"><div><h2>Seus padrões</h2><p>O que as suas anotações mostram sobre o jeito que você lê. Atualiza a cada registro.</p></div></div>
+  <ul class="pats" id="pats"></ul>
+
+  <div class="shead"><div><h2>Calendário de leitura</h2><p>Cada quadrado é um dia; quanto mais escuro, mais páginas. Quadrados listrados são dias estimados.</p></div>
+    <select id="calAno" class="uline" aria-label="Ano do calendário"></select></div>
+  <div class="cal" id="cal"></div>
 
   <h2 class="sec">Já lidos</h2>
   <p class="secp" id="lidosTxt"></p>
@@ -570,6 +604,7 @@ function renderReading(){
         </div>
         <div class="reg">
           <label class="lab">Parei na página<input class="uline" data-k="regP" type="number" min="0" step="1" inputmode="numeric" placeholder="${p.at||''}" style="width:96px"></label>
+          <label class="lab">ou li mais<input class="uline" data-k="regN" type="number" min="1" step="1" inputmode="numeric" placeholder="+ pág." style="width:80px"></label>
           <label class="lab">em<input class="uline" data-k="regD" type="date" value="${hj}" max="${hj}"></label>
           <button type="button" class="pri" data-reg>Registrar</button>
         </div>
@@ -670,6 +705,76 @@ function lineChart(el,b){
     tipAt(el,pts[i][0]*sc,pts[i][1]*sc,`<b>Página ${l.p}</b><small>${fmtD(parseD(l.d))}${prev?` · +${Math.max(0,l.p-prev.p)} desde ${fmtS(prev.d)}`:''}${l.s?' · data estimada':''}</small>`)});
   sv.addEventListener('pointerleave',()=>el.querySelector('.tip').classList.remove('on'));
 }
+/* ---------- Calendário ---------- */
+let calAno=thisYear;
+const CALC=['#f1efef','#f8c7cf','#ec8b9b','#d6425b','#9e0b24'];
+const lvl=v=>v<0.5?0:v<=10?1:v<=25?2:v<=50?3:4;
+const DSEMF=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const DSEMP=['aos domingos','às segundas','às terças','às quartas','às quintas','às sextas','aos sábados'];
+function streakMax(arr){let best=0,cur=0,bs=null,be=null,cs=null;for(const x of arr){if(x.v>=1){if(!cur)cs=x.d;cur++;if(cur>best){best=cur;bs=cs;be=x.d}}else cur=0}return {n:best,de:bs,ate:be}}
+function renderCal(){
+  const all=dailyAll(S.books.filter(b=>(b.log||[]).length>1)),hj=today();
+  const anos=[...new Set([thisYear,...[...all.keys()].map(k=>+k.slice(0,4))])].sort((a,b)=>b-a);
+  if(!anos.includes(calAno))calAno=thisYear;
+  $('calAno').innerHTML=anos.map(y=>`<option${y===calAno?' selected':''}>${y}</option>`).join('');
+  const y=calAno,off=new Date(y,0,1).getDay(),start=ds(new Date(y,0,1-off)),fim=`${y}-12-31`;
+  const weeks=Math.ceil((dayDiff(parseD(start),parseD(fim))+1)/7);
+  let h='';
+  for(let m=0;m<12;m++){const i=dayDiff(parseD(start),new Date(y,m,1));h+=`<span class="m" style="grid-column:${Math.floor(i/7)+2}/span 3">${MESES[m]}</span>`}
+  [[1,'seg'],[3,'qua'],[5,'sex']].forEach(([r,t])=>h+=`<span class="wd" style="grid-row:${r+2}">${t}</span>`);
+  for(let i=0;i<weeks*7;i++){const d=addD(start,i);if(d.slice(0,4)!==String(y))continue;
+    const o=all.get(d),v=o?o.v:0,dt=parseD(d),pos=`grid-column:${Math.floor(i/7)+2};grid-row:${i%7+2}`;
+    if(d>hj){h+=`<span class="c fut" style="${pos}"></span>`;continue}
+    const tt=`${DSEM[dt.getDay()]}, ${fmtD(dt)}: ${v<0.5?'sem leitura':`${rnd(v)} página${rnd(v)===1?'':'s'}${o.e?' (estimado)':''}`}`;
+    h+=`<span class="c l${lvl(v)}${o&&o.e&&v>=0.5?' e':''}" style="${pos}" title="${tt}" aria-label="${tt}"></span>`}
+  const dias=series(all,`${y}-01-01`,fim<hj?fim:hj),tot=dias.reduce((a,x)=>a+x.v,0),com=dias.filter(x=>x.v>=0.5).length,st=streakMax(dias);
+  const pm=Array(12).fill(0);dias.forEach(x=>pm[+x.d.slice(5,7)-1]+=x.v);const mm=pm.indexOf(Math.max(...pm));
+  $('cal').innerHTML=`<div class="calsum">
+      <div><span class="eb">Dias com leitura</span><b class="num">${com}</b><small>em ${y}</small></div>
+      <div><span class="eb">Páginas</span><b class="num">${rnd(tot).toLocaleString('pt-BR')}</b><small>registradas em ${y}</small></div>
+      <div><span class="eb">Maior sequência</span><b class="num">${st.n}</b><small>${st.n?`dias, de ${fmtS(st.de)} a ${fmtS(st.ate)}`:'dias seguidos'}</small></div>
+      <div><span class="eb">Mês mais forte</span><b class="num">${tot?MESES[mm]:'–'}</b><small>${tot?`${rnd(pm[mm])} páginas`:'—'}</small></div>
+    </div>
+    <div class="calsc"><div class="calg" style="--w:${weeks}">${h}</div></div>
+    <div class="calfoot"><span>${all.size?'Passe o mouse num dia para ver as páginas.':'O calendário se preenche conforme você registra as páginas em “Lendo agora”.'}</span>
+      <span class="scale">menos ${CALC.map(c=>`<i style="background:${c}"></i>`).join('')} mais <span style="margin-left:8px">(1–10 · 11–25 · 26–50 · 51+ pág.)</span></span></div>`;
+}
+
+/* ---------- Padrões ---------- */
+function renderPats(){
+  const books=S.books.filter(b=>(b.log||[]).length>1),all=dailyAll(books),hj=today(),out=[];
+  /* livros parados */
+  for(const b of S.books.filter(b=>b.lendo)){const L=b.log||[],last=L.length?L[L.length-1].d:b.inicio;if(!last)continue;
+    const n=dayDiff(parseD(last),parseD(hj));
+    if(n>=4)out.push(['Parado',`${b.titulo} está sem anotação há ${n} dias.`,L.length&&L.at(-1).p?`A última foi na página ${L.at(-1).p}, em ${fmtD(parseD(last))}. Se você leu nesse meio-tempo, é só registrar a página atual: o site distribui as páginas entre os dias.`:'Nenhuma página registrada desde que você começou.'])}
+  if(all.size){
+    const first=[...all.keys()].sort()[0];
+    /* constância */
+    const s30=series(all,addD(hj,-29),hj),c30=s30.filter(x=>x.v>=0.5).length,cob=Math.min(30,dayDiff(parseD(first),parseD(hj))+1);
+    if(cob>=7)out.push(['Constância',`Você leu em ${c30} dos últimos ${cob} dias.`,c30/cob>=.8?'Leitura quase diária. Ótimo ritmo.':c30/cob>=.5?'Mais da metade dos dias. Dias curtos de leitura também contam.':'Ler um pouco todo dia costuma render mais do que sessões longas e espaçadas.'])
+    /* tendência: 30 dias contra os 30 anteriores */
+    if(first<=addD(hj,-45)){const a=s30.reduce((t,x)=>t+x.v,0)/30,p=series(all,addD(hj,-59),addD(hj,-30)).reduce((t,x)=>t+x.v,0)/30;
+      if(p>0){const v=Math.round((a/p-1)*100);out.push(['Tendência',Math.abs(v)<10?`Seu ritmo está estável: ${nf.format(a)} pág./dia no último mês.`:`Seu ritmo ${v>0?'subiu':'caiu'} ${Math.abs(v)}% no último mês.`,`${nf.format(a)} pág./dia nos últimos 30 dias, contra ${nf.format(p)} nos 30 anteriores.`])}}
+    /* melhor semana */
+    const s90=series(all,first>addD(hj,-119)?first:addD(hj,-119),hj);
+    if(s90.length>=10){let best=0,bi=6;for(let i=6;i<s90.length;i++){let t=0;for(let k=i-6;k<=i;k++)t+=s90[k].v;if(t>best){best=t;bi=i}}
+      if(best>0)out.push(['Melhor semana',`${rnd(best)} páginas em 7 dias, de ${fmtS(s90[bi-6].d)} a ${fmtS(s90[bi].d)}.`,`Média de ${nf.format(best/7)} pág./dia nessa semana.`])}
+    /* dia da semana, só com dias anotados de verdade */
+    const reais=s90.filter(x=>all.has(x.d)&&!x.e),wd=Array.from({length:7},()=>[]);
+    reais.forEach(x=>wd[parseD(x.d).getDay()].push(x.v));
+    const med=wd.map(a=>a.length>=2?a.reduce((t,v)=>t+v,0)/a.length:null),ok=med.filter(v=>v!=null).length;
+    if(reais.length>=10&&ok>=4){const mx=med.reduce((bi,v,i)=>v!=null&&(bi<0||v>med[bi])?i:bi,-1),mn=med.reduce((bi,v,i)=>v!=null&&(bi<0||v<med[bi])?i:bi,-1);
+      out.push(['Dia da semana',`Você lê mais ${DSEMP[mx]}: ${nf.format(med[mx])} pág. em média.`,`O dia mais fraco é ${DSEMF[mn]} (${nf.format(med[mn])} pág.). Com base em ${reais.length} dias anotados um a um.`]);
+      const fs=[...wd[0],...wd[6]],du=[1,2,3,4,5].flatMap(i=>wd[i]);
+      if(fs.length>=3&&du.length>=5){const mf=fs.reduce((t,v)=>t+v,0)/fs.length,md=du.reduce((t,v)=>t+v,0)/du.length;
+        if(Math.abs(mf-md)/Math.max(mf,md,1)>=.2)out.push(['Fim de semana',mf>md?`No fim de semana você lê ${Math.round((mf/Math.max(md,.1)-1)*100)}% a mais.`:`Você lê mais durante a semana do que no fim de semana.`,`${nf.format(mf)} pág./dia no sábado e domingo, ${nf.format(md)} nos dias úteis.`])}}
+  }
+  /* ritmo contra meta de páginas por dia */
+  for(const b of S.books.filter(b=>b.lendo&&b.ritmo)){const p=pace(b);if(!p.real)continue;
+    out.push(['Meta diária',`${b.titulo}: ${nf.format(p.real)} pág./dia, ${p.real>=b.ritmo?'acima':'abaixo'} da sua meta de ${b.ritmo}.`,p.real>=b.ritmo?'Mantendo assim, você termina antes do previsto.':`Faltam ${nf.format(b.ritmo-p.real)} pág./dia para chegar lá.`])}
+  $('pats').innerHTML=out.length?out.map(([t,a,b])=>`<li><span class="eb">${esc(t)}</span><p>${esc(a)}<small>${esc(b)}</small></p></li>`).join(''):'<li><span class="eb">Em breve</span><p>Os padrões aparecem depois de alguns dias de anotações.<small>Registre a página em que parou sempre que ler. Com uma semana de dados o site já começa a mostrar constância e tendências; o dia da semana em que você mais lê aparece quando houver dias anotados um a um.</small></p></li>';
+}
+
 function renderPD(){
   const comLog=S.books.filter(b=>(b.log||[]).length>1).sort((a,b)=>(b.lendo-a.lendo)||((b.log.at(-1).d>a.log.at(-1).d)?1:-1));
   if(pdSel!=='all'&&!comLog.some(b=>b.id===pdSel))pdSel='all';
@@ -760,7 +865,7 @@ function render(){
   $('sub').textContent=`${meus.length} livros na estante · ${lidos} lidos${lendo?` · ${lendo} em leitura`:''}`;
   $('foot').textContent=`${S.books.length} livros cadastrados no total.`;
   $('generos').innerHTML=[...new Set(S.books.map(b=>b.genero).filter(Boolean))].sort().map(g=>`<option value="${esc(g)}">`).join('');
-  renderAcervo();renderGoals();renderReading();renderPD();renderLidos();renderRevs();renderWish();renderAnalise();
+  renderAcervo();renderGoals();renderReading();renderPD();renderPats();renderCal();renderLidos();renderRevs();renderWish();renderAnalise();
 }
 
 /* ---------- Abas ---------- */
@@ -881,7 +986,7 @@ document.addEventListener('click',e=>{
   if(f){const b=S.books.find(x=>x.id===f.dataset.fim);if(b){b.lendo=false;b.lido=true;b.quero=false;b.fim=today();b.anoLeitura=thisYear;if(b.pagTotal)logPage(b,today(),b.pagTotal);render();save();openForm(b);$('revMsg').textContent='Terminou! Que nota você dá?';setTimeout(()=>{$('revWrap').scrollIntoView({block:'center'});$('fResenha').focus()},60)}}
 });
 $('reading').addEventListener('change',e=>{
-  const i=e.target.closest('input[data-k]');if(!i||i.dataset.k==='regP'||i.dataset.k==='regD'||i.dataset.k==='hD'||i.dataset.k==='hP')return;
+  const i=e.target.closest('input[data-k]');if(!i||i.dataset.k==='regP'||i.dataset.k==='regN'||i.dataset.k==='regD'||i.dataset.k==='hD'||i.dataset.k==='hP')return;
   const b=S.books.find(x=>x.id===i.closest('[data-id]').dataset.id);if(!b)return;
   const k=i.dataset.k;
   if(k==='inicio'){
@@ -901,15 +1006,20 @@ $('reading').addEventListener('click',e=>{
   const card=e.target.closest('[data-id]');if(!card)return;const b=S.books.find(x=>x.id===card.dataset.id);if(!b)return;
   const r=e.target.closest('[data-reg]');
   if(r){const P=card.querySelector('[data-k=regP]'),D=card.querySelector('[data-k=regD]'),msg=card.querySelector('.regmsg');
-    const p=num(P.value),d=D.value||today();
-    if(p==null||p<0){msg.textContent='Escreva a página em que parou.';P.focus();return}
+    const N=card.querySelector('[data-k=regN]'),n=num(N.value),d=D.value||today();let p=num(P.value);
     if(d>today()){msg.textContent='A data não pode ser no futuro.';return}
+    if(p==null&&n!=null){if(n<1){msg.textContent='Quantas páginas você leu?';return}
+      const L=b.log||[],lastD=L.length?L[L.length-1].d:null;
+      if(lastD&&d<lastD){msg.textContent=`Já existe anotação depois de ${fmtS(d)}. Para esse dia, use “Parei na página”.`;return}
+      const base=L.length?(L.filter(l=>l.d<=d).pop()||{p:0}).p:(b.pagAtual||0);p=base+n}
+    if(p==null||p<0){msg.textContent='Escreva a página em que parou ou quantas páginas leu.';P.focus();return}
     if(b.pagTotal&&p>b.pagTotal){msg.textContent=`O livro tem ${b.pagTotal} páginas.`;return}
     logPage(b,d,p);render();save();return}
   const x=e.target.closest('[data-hdel]');
   if(x){b.log=(b.log||[]).filter(l=>l.d!==x.dataset.hdel);syncAtual(b);render();save();return}
 });
-$('reading').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-k=regP],[data-k=regD]')){e.preventDefault();e.target.closest('[data-id]').querySelector('[data-reg]').click()}});
+$('reading').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-k=regP],[data-k=regN],[data-k=regD]')){e.preventDefault();e.target.closest('[data-id]').querySelector('[data-reg]').click()}});
+$('calAno').addEventListener('change',()=>{calAno=+$('calAno').value;renderCal()});
 $('pdBook').addEventListener('change',()=>{pdSel=$('pdBook').value;renderPD()});
 $('pdPer').addEventListener('click',e=>{const bt=e.target.closest('[data-p]');if(!bt)return;pdPer=+bt.dataset.p;$('pdPer').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===bt));renderPD()});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!$('vLeituras').classList.contains('hide'))renderPD()},150)});
