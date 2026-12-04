@@ -187,6 +187,10 @@ main>section:first-of-type{padding-top:8px}
 </style>
 <section id="vDesejos" class="wrap hide">
   <div class="wtop"><div><h2>Lista de desejos</h2><p class="lab" id="wTxt" style="margin:4px 0 0"></p></div><div class="row"><select id="wOrd" aria-label="Ordenar"><option value="pri">Por prioridade</option><option value="data">Mais recentes</option><option value="titulo">Por título</option></select><button class="pri" id="btnWish">Adicionar desejo</button></div></div>
+  <details id="impBox" style="margin:0 0 16px"><summary class="lab" style="cursor:pointer">Importar lista (Amazon ou outra)</summary>
+    <textarea id="impTxt" style="width:100%;min-height:110px;margin:8px 0;font-family:ui-monospace,monospace;font-size:13px" placeholder="Cole aqui a lista importada"></textarea>
+    <div class="row"><button id="btnImp">Importar</button><span class="lab" id="impMsg"></span></div>
+  </details>
   <div class="wl" id="wl"></div>
 </section>
 
@@ -481,7 +485,7 @@ function renderWish(){
   ws.sort((a,b)=>o==='titulo'?a.titulo.localeCompare(b.titulo,'pt'):o==='data'?(b.dataDesejo||'').localeCompare(a.dataDesejo||''):(PRI[a.prioridade||'media']-PRI[b.prioridade||'media'])||a.titulo.localeCompare(b.titulo,'pt'));
   const alta=ws.filter(b=>b.prioridade==='alta').length;
   $('wTxt').textContent=ws.length?`${ws.length} livro${ws.length>1?'s':''} na lista${alta?`, ${alta} com prioridade alta`:''}. Quando comprar, clique em “Comprei” e ele vai para a estante.`:'';
-  $('wl').innerHTML=ws.length?ws.map(b=>{const q=encodeURIComponent([b.titulo,b.autor].filter(Boolean).join(' '));const p=b.prioridade||'media';return `<article class="wi"><button type="button" class="bk" data-open="${esc(b.id)}" style="width:auto" aria-label="Editar ${esc(b.titulo)}">${cover(b)}</button><div><h3>${esc(b.titulo)}</h3><div class="who">${esc(b.autor||'')}</div><span class="pri-${p[0]}">${PRIL[p]}</span>${b.obs?`<p class="obs">${esc(b.obs)}</p>`:''}<div class="acts2"><button type="button" data-comprei="${esc(b.id)}">Comprei</button><a href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">Ver preços ↗</a><a href="https://www.estantevirtual.com.br/busca?q=${q}" target="_blank" rel="noopener">Sebos ↗</a></div></div></article>`}).join(''):'<p class="lab">Sua lista está vazia. Use “Adicionar desejo” para guardar os livros que você quer comprar. A capa é opcional aqui.</p>';
+  $('wl').innerHTML=ws.length?ws.map(b=>{const q=encodeURIComponent([b.titulo,b.autor].filter(Boolean).join(' '));const p=b.prioridade||'media';return `<article class="wi"><button type="button" class="bk" data-open="${esc(b.id)}" style="width:auto" aria-label="Editar ${esc(b.titulo)}">${cover(b)}</button><div><h3>${esc(b.titulo)}</h3><div class="who">${esc(b.autor||'')}</div><span class="pri-${p[0]}">${PRIL[p]}</span>${b.obs?`<p class="obs">${esc(b.obs)}</p>`:''}<div class="acts2"><button type="button" data-comprei="${esc(b.id)}">Comprei</button>${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">Amazon ↗</a>`:''}<a href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">Ver preços ↗</a><a href="https://www.estantevirtual.com.br/busca?q=${q}" target="_blank" rel="noopener">Sebos ↗</a></div></div></article>`}).join(''):'<p class="lab">Sua lista está vazia. Use “Adicionar desejo” para guardar os livros que você quer comprar. A capa é opcional aqui.</p>';
 }
 function renderRevs(){
   const rs=S.books.filter(b=>b.lido&&(b.nota||b.resenha)).sort((a,b)=>(b.dataResenha||'').localeCompare(a.dataResenha||'')||(b.nota||0)-(a.nota||0));
@@ -672,6 +676,15 @@ $('reading').addEventListener('focusout',e=>{
 });
 $('btnWish').addEventListener('click',()=>openForm(null,{desejo:true,tenho:false,confirmado:false,prioridade:'media'}));
 $('wOrd').addEventListener('change',renderWish);
+$('btnImp').addEventListener('click',()=>{
+  let arr;try{arr=JSON.parse($('impTxt').value);if(!Array.isArray(arr))throw 0}catch(e){$('impMsg').textContent='Esse texto não está no formato da importação.';return}
+  const key=t=>norm(t).replace(/[^a-z0-9]/g,'').slice(0,40);
+  const have=new Set(S.books.map(b=>key(b.titulo)));let add=0,dup=0;
+  for(const it of arr){const t=String(it.titulo||'').trim();if(!t)continue;if(have.has(key(t))){dup++;continue}have.add(key(t));
+    const capa=/^https:\/\//.test(it.capa||'')?it.capa:null,link=/^https:\/\//.test(it.link||'')?it.link:'';
+    S.books.push({id:'w'+Date.now().toString(36)+add,titulo:t,autor:String(it.autor||'').trim(),genero:'',editora:'',tenho:false,lido:false,lendo:false,quero:false,confirmado:false,desejo:true,prioridade:'media',obs:[it.preco?('Preço na Amazon: '+it.preco):'',it.lista?('Lista: '+it.lista):''].filter(Boolean).join(' · '),link,capa,dataDesejo:today()});add++}
+  $('impMsg').textContent=`${add} livro${add===1?'':'s'} importado${add===1?'':'s'}${dup?`, ${dup} já estava${dup===1?'':'m'} no site`:''}.`;$('impTxt').value='';render();save();
+});
 $('wl').addEventListener('click',e=>{const c=e.target.closest('[data-comprei]');if(!c)return;const b=S.books.find(x=>x.id===c.dataset.comprei);if(!b)return;b.desejo=false;b.tenho=true;b.dataCompra=today();render();save();openForm(b);$('capMsg').textContent=b.capa?'':'Chegou! Que tal adicionar a foto da capa?'});
 $('btnLer').addEventListener('click',()=>{const b=S.books.find(x=>x.id===$('selLer').value);if(!b)return;b.lendo=true;b.quero=false;b.inicio=today();b.pagAtual=0;if(b.paginas&&!b.pagTotal)b.pagTotal=b.paginas;render();save()});
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderAcervo()});
