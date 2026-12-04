@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha estante</title>
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icon-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estante">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, de biblioteca antiga; IDEA: uma estante de madeira e um diário de leitura
+   PICTURE: capas de pé nas prateleiras; na aba Leituras, livros abertos com marcador de progresso
+   COLOUR and TYPE: branco com vermelho, cinzas neutros; Cormorant + Source Sans
+   LAYOUT: barra lateral à esquerda com as seções, conteúdo à direita */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--paper:light-dark(#ffffff,#181818);--ink:light-dark(#161616,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#ececec,#2a2a2a);--wall:light-dark(#f7f5f5,#141414);--red:light-dark(#c8102e,#ff4d5e);--redbg:light-dark(#fdecee,#2a1416);--gold:var(--red)}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+button:hover{border-color:var(--gold)}
+button.pri{background:var(--red);color:#fff;border-color:var(--red)}
+input,select,textarea{min-height:44px;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lab{font-size:13px;color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .6s ease}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4vw,44px);font-weight:700;line-height:1}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:30px 18px;display:flex;flex-direction:column;gap:20px;background:var(--paper)}
+.side h1{font-size:36px;color:var(--red)}
+.side #sub{margin:6px 0 0;color:var(--mute);font-size:14px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:10px;text-decoration:none;color:var(--mute);font:600 22px "Cormorant Garamond",Georgia,serif}
+.nav a svg{flex:none}
+.nav a:hover{color:var(--ink);background:var(--wall)}
+.nav a[aria-current=page]{color:var(--red);background:var(--redbg)}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+main{padding-bottom:10px}
+main .wrap{margin:0;max-width:1180px}
+main>section:first-of-type{padding-top:8px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px;gap:12px}.side h1{font-size:30px}.nav{flex-direction:row}.nav a{flex:1;justify-content:center}.side .foot{margin:0;flex-direction:row;align-items:center;justify-content:space-between}}
+</style>
+<div class="app">
+<aside class="side">
+  <div><h1>Minha estante</h1><p id="sub">Abrindo a estante…</p></div>
+  <nav class="nav" aria-label="Seções">
+    <a href="#acervo" id="tAcervo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="m15.5 5.2 3.8-1 3 15.4-3.8 1z"/></svg>Acervo</a>
+    <a href="#leituras" id="tLeituras"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Leituras</a>
+    <a href="#desejos" id="tDesejos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4.5 7.1 4.5c2 0 3.6 1.2 4.9 3 1.3-1.8 2.9-3 4.9-3 3.1 0 5.4 2.9 4.1 6.3C19 15.6 12 20 12 20z"/></svg>Desejos</a>
+  </nav>
+  <div class="foot"><button class="pri" id="btnAdd">Adicionar livro</button><span id="sync" class="lab"></span><span class="lab row" style="justify-content:space-between"><span id="quem"></span><button id="btnSair" class="hide" style="min-height:36px;font-size:14px">Sair</button></span></div>
+</aside>
+<main>
+
+<!-- ACERVO -->
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0 8px}
+.tools .q{flex:1 1 280px;position:relative}
+.tools .q input{width:100%;padding-left:40px;border-radius:22px}
+.tools .q svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{min-height:36px;border-radius:18px;padding:0 14px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 16px}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px 0;margin-bottom:22px;overflow:hidden}
+.case h2{font-size:24px;color:var(--ink);padding:2px 6px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.case h2 small{font:13px "Source Sans 3",sans-serif;color:var(--mute)}
+.inner{background:var(--wall);border-radius:4px 4px 0 0;padding:18px 12px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 12px;}
+.plank{height:8px;background:var(--red);margin:0 -14px}
+.bk{position:relative;width:104px;border:0;padding:0;background:none;min-height:0;text-align:left;transition:transform .18s ease}
+.bk:hover,.bk:focus-visible{transform:translateY(-6px)}
+.cv{display:block;width:104px;height:154px;border-radius:2px 5px 5px 2px;object-fit:cover;box-shadow:-3px 0 0 rgba(0,0,0,.15) inset,2px 4px 10px rgba(0,0,0,.18);background:#2b2b2b}
+.ph{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 10px;color:#f4ead8;text-align:center;outline:1px solid rgba(255,255,255,.55);outline-offset:-6px}
+.ph b{font:600 15px/1.05 "Cormorant Garamond",Georgia,serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.ph span{font-size:11px;opacity:.8}
+.ph em{font-style:normal;font-size:10px;color:#ffd6dc}
+.bk .rib{position:absolute;top:-6px;right:12px;width:12px;height:22px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.bk .now{position:absolute;left:6px;bottom:6px;background:var(--red);color:#fff;font-size:11px;padding:2px 7px;border-radius:9px}
+.bk.ghost{opacity:.55}.bk.ghost .cv{outline:2px dashed var(--mute);outline-offset:2px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+@media(max-width:520px){.bk,.cv{width:88px}.cv{height:130px}.inner{gap:12px 10px}}
+</style>
+<section id="vAcervo" class="wrap">
+  <div class="tools">
+    <div class="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar por título, autor, editora ou gênero" aria-label="Buscar livros">
+    </div>
+    <select id="grp" aria-label="Organizar prateleiras por">
+      <option value="genero">Prateleiras por gênero</option>
+      <option value="autor">Prateleiras por autor (A–Z)</option>
+      <option value="status">Prateleiras por lido / não lido</option>
+      <option value="ano">Prateleiras por ano de leitura</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="legend"><span>Fita vermelha: já li</span><span>Selo “lendo”: em leitura</span><span>Esmaecido: li, mas não está na estante</span><span id="semCapa"></span></div>
+  <div id="shelves"><p class="empty">Carregando os livros…</p></div>
+</section>
+
+<!-- LEITURAS -->
+<style>
+#vLeituras h2.sec{font-size:30px;margin:30px 0 4px}
+#vLeituras p.secp{margin:0 0 14px;color:var(--mute)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.goals .bar{margin:10px 0 6px}
+.goals input{width:96px}
+.reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.rd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.rd .cv{width:96px;height:142px}
+.rd h3{font-size:24px}
+.rd .who{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.rd .bar{height:12px;margin:8px 0 4px}
+.rd .bar i{background:var(--red)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.fields label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+.fields input{width:100%;padding:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.facts div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.facts b{display:block;font:700 22px/1.1 "Cormorant Garamond",Georgia,serif}
+.facts span{font-size:12px;color:var(--mute)}
+.addread{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.addread select{flex:1 1 260px}
+.done{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px}
+.done button{border:0;padding:0;background:none;min-height:0;text-align:left}
+.done .cv{width:100%;height:auto;aspect-ratio:2/3}
+.done .ph b{font-size:12px;-webkit-line-clamp:4}.done .ph span,.done .ph em{display:none}
+.yr{font:600 20px "Cormorant Garamond",Georgia,serif;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.yr small{font:13px "Source Sans 3",sans-serif;color:var(--mute)}
+.ana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.insights{margin:0;padding-left:20px}
+.insights li{margin:6px 0}
+.stars{display:flex;gap:2px}
+.stars button{min-height:40px;min-width:40px;padding:0;border:0;background:none;font-size:28px;line-height:1;color:var(--line)}
+.stars button.on{color:var(--red)}
+.st{display:block;color:var(--red);font-size:13px;letter-spacing:1px;margin-top:4px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.rv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;text-align:left;min-height:0;padding:14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);align-items:start}
+.rv .cv{width:64px;height:95px}
+.rv h3{font-size:20px}
+.rv p{margin:6px 0 0;white-space:pre-line;font-size:15px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#revWrap{margin-top:12px;padding:14px;border-radius:10px;background:var(--redbg)}
+#revWrap textarea{width:100%;min-height:120px;margin-top:8px;resize:vertical}
+.hbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hbar .t{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--red)}
+.hbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;height:100%;font-size:12px;color:var(--mute)}
+.cols b{display:block;width:100%;max-width:40px;background:var(--red);border-radius:3px 3px 0 0;min-height:2px}
+.cols b.meta{background:var(--gold)}
+@media(max-width:520px){.rd{grid-template-columns:72px minmax(0,1fr)}.rd .cv{width:72px;height:106px}.fields,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.wtop{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.wtop h2{font-size:34px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.wi{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.wi .cv{width:84px;height:124px}
+.wi .ph em{display:none}.wi .ph b{font-size:14px}
+.wi h3{font-size:22px}
+.wi .who{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.pri-a{display:inline-block;font-size:12px;padding:2px 9px;border-radius:9px;background:var(--redbg);color:var(--red)}
+.pri-m{display:inline-block;font-size:12px;padding:2px 9px;border-radius:9px;background:var(--wall);color:var(--ink)}
+.pri-b{display:inline-block;font-size:12px;padding:2px 9px;border-radius:9px;background:var(--wall);color:var(--mute)}
+.wi .obs{font-size:14px;margin:6px 0 0;white-space:pre-line}
+.wi .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.wi .acts2 a{font-size:14px;color:var(--red)}
+</style>
+<section id="vDesejos" class="wrap hide">
+  <div class="wtop"><div><h2>Lista de desejos</h2><p class="lab" id="wTxt" style="margin:4px 0 0"></p></div><div class="row"><select id="wOrd" aria-label="Ordenar"><option value="pri">Por prioridade</option><option value="data">Mais recentes</option><option value="titulo">Por título</option></select><button class="pri" id="btnWish">Adicionar desejo</button></div></div>
+  <div class="wl" id="wl"></div>
+</section>
+
+<section id="vLeituras" class="wrap hide">
+  <h2 class="sec">Metas</h2>
+  <div class="goals">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3 style="font-size:22px">Meta do ano</h3><select id="ano" aria-label="Ano"></select></div>
+      <div class="row" style="align-items:baseline;margin-top:8px"><span class="big" id="gLidos">0</span><span class="lab" id="gDe"></span></div>
+      <div class="bar"><i id="gBar" style="width:0"></i></div>
+      <div class="lab" id="gTxt"></div>
+      <div class="row" style="margin-top:10px"><label class="lab" for="metaAno">Minha meta</label><input id="metaAno" type="number" min="0" step="1" inputmode="numeric" placeholder="ex.: 15"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:22px">Na vida toda</h3>
+      <div class="row" style="align-items:baseline;margin-top:8px"><span class="big" id="vLidos">0</span><span class="lab" id="vDe"></span></div>
+      <div class="bar"><i id="vBar" style="width:0"></i></div>
+      <div class="lab" id="vTxt"></div>
+      <div class="row" style="margin-top:10px"><label class="lab" for="metaVida">Meta da vida</label><input id="metaVida" type="number" min="0" step="1" inputmode="numeric" placeholder="ex.: 300"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:22px">Fila da estante</h3>
+      <div class="row" style="align-items:baseline;margin-top:8px"><span class="big" id="fila">0</span><span class="lab">livros meus esperando</span></div>
+      <div class="lab" id="filaTxt" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Lendo agora</h2>
+  <p class="secp">Anote o total de páginas e onde você parou. O ritmo sai da data de início, ou do quanto você diz que lê por dia.</p>
+  <div class="reading" id="reading"></div>
+  <div class="addread"><select id="selLer" aria-label="Escolher livro para começar"></select><button id="btnLer">Começar a ler</button></div>
+
+  <h2 class="sec">Já lidos</h2>
+  <p class="secp" id="lidosTxt"></p>
+  <div id="lidos"></div>
+
+  <h2 class="sec">Minhas resenhas</h2>
+  <p class="secp" id="revsTxt"></p>
+  <div class="revs" id="revs"></div>
+
+  <h2 class="sec">Evolução das leituras</h2>
+  <p class="secp">Calculado a partir do que está anotado aqui. Quanto mais datas e páginas você registrar, mais precisa fica a análise.</p>
+  <div class="ana">
+    <div class="card"><h3 style="font-size:22px">O que os números dizem</h3><ul class="insights" id="insights"></ul></div>
+    <div class="card"><h3 style="font-size:22px">Livros por ano</h3><div class="cols" id="cAno"></div><p class="lab" id="cAnoTxt" style="margin:8px 0 0"></p></div>
+    <div class="card"><h3 style="font-size:22px" id="cMesT">Livros por mês</h3><div class="cols" id="cMes"></div><p class="lab" id="cMesTxt" style="margin:8px 0 0"></p></div>
+    <div class="card"><h3 style="font-size:22px">Gêneros que você lê</h3><div id="cGen" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px;margin-top:36px}
+footer textarea{width:100%;min-height:110px;margin:8px 0;font-family:ui-monospace,monospace;font-size:13px}
+</style>
+<footer class="wrap">
+  <div class="row" style="justify-content:space-between"><span id="foot"></span><button id="btnCopy">Copiar backup</button></div>
+  <details><summary>Restaurar backup</summary>
+    <textarea id="restore" placeholder="Cole aqui o texto do backup copiado antes"></textarea>
+    <div class="row"><button id="btnRestore">Restaurar</button><span id="restMsg" class="lab"></span></div>
+  </details>
+</footer>
+</main>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,12,6,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.dlg{background:var(--paper);border-radius:14px;max-width:600px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border-top:6px solid var(--red)}
+.dlg h2{font-size:30px;margin-bottom:4px}
+.head{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+.head .cv{width:112px;height:166px}
+.capbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-top:10px;font-size:15px}
+.capbtn:hover{border-color:var(--gold)}
+.capbtn input{position:absolute;width:1px;height:1px;opacity:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:14px}
+.grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.grid .full{grid-column:1/-1}
+.checks{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:12px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px}
+.checks input{min-height:0;width:20px;height:20px;accent-color:var(--red)}
+.acts{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}
+.err{color:#a32d2d;font-size:13px;min-height:18px;margin:6px 0 0}
+.gl{font-size:14px;color:var(--gold)}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:84px minmax(0,1fr)}.head .cv{width:84px;height:124px}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <form class="dlg" id="form" novalidate>
+    <div class="head">
+      <div id="fCapa"></div>
+      <div>
+        <h2 id="dTitle">Livro</h2>
+        <a class="gl" id="gLink" href="https://www.google.com" target="_blank" rel="noopener">Procurar no Google Livros ↗</a><br>
+        <label class="capbtn" id="capLbl"><input type="file" id="fFile" accept="image/*"><span id="capTxt">Adicionar foto da capa</span></label>
+        <p class="lab" id="capMsg" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+    <div class="grid">
+      <label class="full">Título<input id="fTitulo"></label>
+      <label class="full">Autor ou autora<input id="fAutor"></label>
+      <label>Gênero<input id="fGenero" list="generos"></label>
+      <label>Editora<input id="fEditora"></label>
+      <label>Ano da edição<input id="fAnoEd" type="number" step="1" inputmode="numeric"></label>
+      <label>Páginas<input id="fPag" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label class="full">ISBN<input id="fIsbn" inputmode="numeric" placeholder="no verso, perto do código de barras"></label>
+    </div>
+    <datalist id="generos"></datalist>
+    <div class="checks">
+      <label><input type="checkbox" id="fTenho">Está na minha estante</label>
+      <label><input type="checkbox" id="fLendo">Estou lendo</label>
+      <label><input type="checkbox" id="fLido">Já li</label>
+      <label><input type="checkbox" id="fQuero">Quero ler</label>
+      <label><input type="checkbox" id="fConf">Edição conferida</label>
+      <label><input type="checkbox" id="fDesejo">Lista de desejos</label>
+    </div>
+    <div id="wishWrap" class="grid" style="margin-top:6px">
+      <label>Prioridade<select id="fPri"><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select></label>
+      <label>Observação<input id="fObs" placeholder="indicação de alguém, edição que quero, preço…"></label>
+    </div>
+    <label class="lab" id="anoWrap" style="display:flex;gap:8px;align-items:center;margin-top:6px">Ano em que li<input id="fAnoLeit" type="number" step="1" inputmode="numeric" style="width:110px" placeholder="opcional"></label>
+    <div id="revWrap">
+      <div class="row" style="justify-content:space-between"><b style="font:600 20px 'Cormorant Garamond',Georgia,serif">Nota e resenha</b><span class="lab" id="revMsg"></span></div>
+      <div class="stars" id="fStars" role="radiogroup" aria-label="Nota de 1 a 5"></div>
+      <textarea id="fResenha" placeholder="O que você achou? Personagens, ideias, trechos que marcaram, se recomendaria…"></textarea>
+    </div>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="acts">
+      <button type="button" id="btnDel">Excluir</button>
+      <div class="row"><button type="button" id="btnCancel">Cancelar</button><button type="submit" class="pri">Salvar</button></div>
+    </div>
+  </form>
+</div>
+
+<style>
+.login{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.login.on{display:flex}
+.login form{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.login h1{font-size:44px;color:var(--red)}
+.login input{width:100%}
+</style>
+<div class="login" id="login">
+  <form id="lForm" novalidate>
+    <h1>Minha estante</h1>
+    <p class="lab" style="margin:0">Entre para ver seus livros em qualquer aparelho.</p>
+    <label class="lab">E-mail<input id="lEmail" type="email" autocomplete="email" required></label>
+    <label class="lab">Senha<input id="lSenha" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="pri" type="submit">Entrar</button>
+    <button type="button" id="lCriar">Criar conta</button>
+    <p class="err" id="lMsg" role="alert"></p>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const KEY='minha-estante-local';
+const COLORS=['#c8102e','#1f1f1f','#8f0f22','#4a4a4a','#b23a48','#2c2c2c','#d94a5c'];
+let S={v:2,books:[],metas:{anual:{},vida:null}};
+let ref=null,assets=null,mode='loading',saving=false,again=false,tSave=null,editing=null,filter='estante',lastSnap=0,pendingCapa=undefined;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const num=v=>{const n=parseInt(v,10);return Number.isFinite(n)?n:null};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const parseD=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmtD=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+const dayDiff=(a,b)=>Math.round((b-a)/864e5);
+const thisYear=new Date().getFullYear();
+const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const BUNDLED=new Set(["b001", "b002", "b003", "b004", "b005", "b006", "b007", "b008", "b009", "b015", "b016", "b017", "b018", "b019", "b021", "b022", "b023", "b024", "b025", "b028", "b029", "b030", "b031", "b033", "b034", "b035", "b036", "b038", "b039", "b040", "b041", "b042", "b044", "b045", "b046", "b047", "b048", "b049", "b050", "b051", "b052", "b053", "b054", "b055", "b056", "b057", "b058", "b059", "b060", "b061", "b062", "b063", "b065", "b066", "b067", "b068", "b069", "b070", "b071", "b072", "b073", "b074", "b075", "b076", "b077", "b078", "b079", "b080", "b081", "b082", "b083", "b084", "b085", "b086", "b087", "b088", "b089", "b090", "b091", "b092", "b093", "b094", "b095", "b096", "b097", "b098", "b099", "b100", "b113","b108","b109","b110","b111","b112"]);
+const MIGR=[{v:1,d:{"b094":{"confirmado":true,"editora":"Record"},"b044":{"confirmado":true,"editora":"Companhia das Letras"},"b029":{"confirmado":true,"editora":"Martin Claret"},"b054":{"confirmado":true,"editora":"Paz e Terra"},"b019":{"confirmado":true},"b036":{"confirmado":true,"editora":"Edipro"},"b031":{"confirmado":true,"editora":"L&PM"},"b078":{"confirmado":true,"editora":"Ática"},"b021":{"confirmado":true,"editora":"Scipione"},"b065":{"confirmado":true,"editora":"Estação Brasil"},"b053":{"confirmado":true,"editora":"Civilização Brasileira"},"b051":{"confirmado":true},"b007":{"confirmado":true,"editora":"Globo Livros"},"b033":{"confirmado":true,"editora":"Rocco"},"b034":{"confirmado":true,"editora":"Rocco"},"b030":{"confirmado":true,"editora":"Companhia de Bolso"},"b035":{"confirmado":true,"editora":"Rocco"},"b016":{"confirmado":true,"editora":"Alta Books"},"b009":{"confirmado":true,"editora":"Contraponto"},"b040":{"confirmado":true,"editora":"Companhia das Letras"},"b022":{"confirmado":true,"editora":"Sextante"},"b039":{"confirmado":true,"editora":"Rocco"},"b017":{"confirmado":true,"editora":"Campus"},"b005":{"confirmado":true,"editora":"Companhia das Letras"},"b004":{"confirmado":true,"editora":"Cengage Learning"},"b008":{"confirmado":true,"editora":"L&PM"},"b025":{"confirmado":true,"editora":"Portfolio Penguin"},"b003":{"confirmado":true},"b001":{"confirmado":true},"b006":{"confirmado":true,"editora":"Universo dos Livros"},"b002":{"confirmado":true},"b024":{"confirmado":true,"editora":"DarkSide"},"b048":{"confirmado":true,"editora":"Carvalho"},"b093":{"confirmado":true,"editora":"L&PM Pocket"},"b097":{"confirmado":true,"editora":"Record"},"b080":{"confirmado":true,"editora":"Companhia das Letras"},"b079":{"confirmado":true,"editora":"Companhia de Bolso"},"b095":{"confirmado":true,"editora":"Companhia de Bolso"},"b073":{"confirmado":true,"editora":"Companhia das Letras"},"b050":{"confirmado":true,"editora":"Companhia das Letras"},"b099":{"confirmado":true,"editora":"Companhia de Bolso"},"b077":{"confirmado":true,"editora":"Zahar"},"b087":{"confirmado":true,"editora":"Civilização Brasileira"},"b092":{"confirmado":true,"editora":"Nova Cultural (Os Economistas)","titulo":"Teoria Geral do Emprego, do Juro e da Moeda"},"b042":{"confirmado":true,"editora":"Biblioteca Azul"},"b041":{"confirmado":true,"editora":"Martin Claret"},"b062":{"confirmado":true,"editora":"José Olympio"},"b038":{"confirmado":true,"editora":"Martin Claret"},"b015":{"confirmado":true},"b083":{"confirmado":true,"editora":"Elsevier / Campus"},"b060":{"confirmado":true,"editora":"Civilização Brasileira"},"b113":{"confirmado":true,"editora":"Companhia de Bolso"},"b082":{"confirmado":true,"editora":"Cengage"},"b057":{"confirmado":true,"editora":"Martin Claret"},"b061":{"confirmado":true,"editora":"Lafonte"},"b052":{"confirmado":true,"editora":"Globo Livros"},"b023":{"confirmado":true,"editora":"Primeira Pessoa"},"b100":{"confirmado":true,"editora":"Alta Cult"},"b091":{"confirmado":true,"editora":"Atlas"},"b066":{"confirmado":true,"editora":"Martin Claret"},"b081":{"confirmado":true,"editora":"Martin Claret"},"b067":{"confirmado":true,"editora":"Martin Claret"},"b046":{"confirmado":true,"editora":"Faro Editorial"},"b063":{"confirmado":true,"editora":"Globinho"},"b089":{"confirmado":true,"editora":"Companhia de Bolso"},"b058":{"confirmado":true,"editora":"Martin Claret"},"b018":{"confirmado":true,"editora":"Boitempo"},"b045":{"confirmado":true,"editora":"Zahar"},"b056":{"confirmado":true,"editora":"Lafonte"},"b071":{"confirmado":true},"b049":{"confirmado":true,"editora":"Carvalho"},"b028":{"confirmado":true,"editora":"Brasiliense (Primeiros Passos)"},"b086":{"confirmado":true,"editora":"Campus"},"b090":{"confirmado":true,"editora":"Companhia de Bolso"},"b072":{"confirmado":true,"editora":"HarperKids"},"b076":{"confirmado":true,"editora":"Panda Books"},"b069":{"confirmado":true,"editora":"José Olympio"},"b047":{"confirmado":true,"editora":"Record"},"b098":{"confirmado":true,"editora":"Alfaguara"},"b088":{"confirmado":true,"editora":"Editora Unesp"},"b059":{"confirmado":true},"b085":{"confirmado":true},"b055":{"confirmado":true,"editora":"Record"}}},{v:2,d:{"b110":{"autor":"André Lara Resende","titulo":"Camisa de Força Ideológica: a crise da macroeconomia"},"b111":{"autor":"Carlos Baptista Junior","editora":"Autêntica","confirmado":true,"titulo":"Eu Disse Não! Uma trincheira antigolpista"},"b112":{"editora":"Francisco Alves (35ª ed.)","confirmado":true,"titulo":"Os Sertões: campanha de Canudos"},"b109":{"editora":"Companhia das Letras","confirmado":true}}},{v:3,d:{"b113":{"lendo":true,"quero":false},"b098":{"lendo":true,"quero":false}}}];
+function migrate(){const cur=S.migr||0,todo=MIGR.filter(m=>m.v>cur);if(!todo.length)return false;for(const m of todo)for(const b of S.books){const u=m.d[b.id];if(u)Object.assign(b,u)}S.migr=MIGR[MIGR.length-1].v;return true}
+const capaUrl=b=>b.capa&&/^https:\/\//.test(b.capa)?b.capa:(BUNDLED.has(b.id)?'capas/'+b.id+'.jpg':null);
+function cover(b,cls='cv'){
+  const u=capaUrl(b);
+  if(u)return `<img class="${cls}" src="${esc(u)}" alt="Capa de ${esc(b.titulo)}" loading="lazy">`;
+  const c=COLORS[hash(b.id+b.titulo)%COLORS.length];
+  return `<span class="${cls} ph" style="background:${c}"><b>${esc(b.titulo)}</b><span>${esc((b.autor||'').split(' e ')[0])}</span><em>sem foto da capa</em></span>`;
+}
+
+/* ---------- Acervo ---------- */
+const FILTERS=[['estante','Minha estante'],['lendo','Lendo'],['lidos','Lidos'],['naolidos','Ainda não li'],['quero','Quero ler'],['fora','Lidos fora da estante'],['semcapa','Sem capa'],['conferir','Edição a conferir'],['todos','Tudo']];
+$('chips').innerHTML=FILTERS.map(([k,l])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
+function match(b){
+  const f=filter;
+  if(b.desejo&&!b.tenho)return false;
+  if(f==='estante'&&!b.tenho)return false;
+  if(f==='lendo'&&!b.lendo)return false;
+  if(f==='lidos'&&!b.lido)return false;
+  if(f==='naolidos'&&(b.lido||!b.tenho))return false;
+  if(f==='quero'&&!b.quero)return false;
+  if(f==='fora'&&(b.tenho||!b.lido))return false;
+  if(f==='semcapa'&&capaUrl(b))return false;
+  if(f==='conferir'&&(b.confirmado||!b.tenho))return false;
+  const q=norm($('q').value.trim());
+  return !q||q.split(/\s+/).every(w=>norm([b.titulo,b.autor,b.editora,b.genero,b.isbn].join(' ')).includes(w));
+}
+function groupKey(b,g){
+  if(g==='genero')return b.genero||'Sem gênero';
+  if(g==='autor'){const a=(b.autor||'').trim();return a?norm(a)[0].toUpperCase():'Sem autor'}
+  if(g==='status')return b.lendo?'Lendo agora':b.lido?'Já li':(b.quero?'Quero ler':'Ainda não li');
+  return b.anoLeitura?String(b.anoLeitura):(b.lido?'Lidos (ano não anotado)':'Ainda não li');
+}
+function renderAcervo(){
+  const g=$('grp').value,list=S.books.filter(match),groups=new Map();
+  const key=b=>g==='autor'?norm((b.autor||'').split(' e ')[0].split(' ').slice(-1)[0]+b.titulo):norm(b.autor+b.titulo);
+  list.sort((a,b)=>key(a)<key(b)?-1:1).forEach(b=>{const k=groupKey(b,g);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(b)});
+  let keys=[...groups.keys()].sort((a,b)=>a.localeCompare(b,'pt'));
+  if(g==='ano')keys.sort((a,b)=>(+b||0)-(+a||0));
+  const sem=S.books.filter(b=>b.tenho&&!capaUrl(b)).length;
+  $('semCapa').textContent=sem?`${sem} livros ainda sem foto da capa`:'';
+  if(!list.length){$('shelves').innerHTML=S.books.length?'<p class="empty">Nenhum livro com esse filtro.</p>':'<p class="empty">Sua estante está vazia. Use “Adicionar livro” ou, se você tem um backup, abra “Restaurar backup” no fim da página.</p>';return}
+  $('shelves').innerHTML=keys.map(k=>{const bs=groups.get(k);return `<section class="case"><h2>${esc(k)}<small>${bs.length} ${bs.length===1?'livro':'livros'}</small></h2><div class="inner">${bs.map(b=>`<button type="button" class="bk${b.tenho?'':' ghost'}" data-id="${esc(b.id)}" title="${esc(b.titulo+(b.autor?' — '+b.autor:''))}">${cover(b)}${b.lido?'<i class="rib"></i>':''}${b.lendo?'<span class="now">lendo</span>':''}</button>`).join('')}</div><div class="plank"></div></section>`}).join('');
+}
+
+/* ---------- Leituras ---------- */
+function pace(b){
+  const tot=b.pagTotal||b.paginas||0,at=Math.min(b.pagAtual||0,tot||Infinity);
+  const ini=parseD(b.inicio),dias=ini?Math.max(1,dayDiff(ini,parseD(today()))+1):null;
+  const real=dias&&at?at/dias:null,rit=b.ritmo||real;
+  const falta=tot?Math.max(0,tot-at):null;
+  const restam=rit&&falta!=null?Math.ceil(falta/rit):null;
+  return {tot,at,dias,real,rit,falta,restam,pct:tot?Math.round(at/tot*100):0};
+}
+function renderReading(){
+  const lendo=S.books.filter(b=>b.lendo);
+  $('reading').innerHTML=lendo.length?lendo.map(b=>{
+    const p=pace(b);let prev='Informe o total de páginas';
+    if(p.tot&&p.falta===0)prev='Chegou na última página!';
+    else if(p.tot&&p.restam!=null){const d=new Date();d.setDate(d.getDate()+p.restam);prev=`Termina em ~${p.restam} dia${p.restam>1?'s':''}, por volta de ${fmtD(d)}`}
+    else if(p.tot)prev='Diga quando começou ou quanto lê por dia';
+    return `<article class="card rd" data-id="${esc(b.id)}">
+      <button type="button" class="bk" data-open="${esc(b.id)}" style="width:auto" aria-label="Abrir ${esc(b.titulo)}">${cover(b)}</button>
+      <div>
+        <h3>${esc(b.titulo)}</h3><div class="who">${esc(b.autor||'')}</div>
+        <div class="bar"><i style="width:${p.pct}%"></i></div>
+        <div class="lab">${p.tot?`${p.at} de ${p.tot} páginas · ${p.pct}%`:'Quantas páginas tem o livro?'}</div>
+        <div class="fields">
+          <label>Total de páginas<input type="number" min="1" step="1" inputmode="numeric" data-k="pagTotal" value="${p.tot||''}"></label>
+          <label>Já li até a página<input type="number" min="0" step="1" inputmode="numeric" data-k="pagAtual" value="${b.pagAtual??''}"></label>
+          <label>Comecei em<input type="date" data-k="inicio" value="${esc(b.inicio||'')}"></label>
+        </div>
+        <div class="facts">
+          <div><b>${p.falta!=null?p.falta:'–'}</b><span>páginas faltando</span></div>
+          <div><b>${p.real?nf.format(p.real):'–'}</b><span>pág./dia no seu ritmo</span></div>
+          <div><b>${p.restam!=null?p.restam:'–'}</b><span>dias para terminar</span></div>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <label class="lab row">Leio por dia<input type="number" min="1" step="1" inputmode="numeric" data-k="ritmo" value="${b.ritmo??''}" placeholder="${p.real?Math.round(p.real):'pág.'}" style="width:90px"></label>
+          <button type="button" data-fim="${esc(b.id)}">Terminei</button>
+        </div>
+        <p class="lab" style="margin:8px 0 0">${prev}</p>
+      </div></article>`}).join(''):'<p class="lab">Nenhum livro em leitura agora. Escolha um abaixo.</p>';
+  const opts=S.books.filter(b=>!b.lendo&&!b.lido&&b.tenho).sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
+  $('selLer').innerHTML='<option value="">Escolher um livro da estante para começar…</option>'+opts.map(b=>`<option value="${esc(b.id)}">${esc(b.titulo)}${b.autor?' — '+esc(b.autor):''}</option>`).join('');
+}
+function renderGoals(){
+  const sel=$('ano'),y=+sel.value||thisYear;
+  const ys=[...new Set([thisYear,thisYear+1,...S.books.map(b=>b.anoLeitura).filter(Boolean),...Object.keys(S.metas.anual).map(Number)])].sort((a,b)=>b-a);
+  sel.innerHTML=ys.map(v=>`<option${v===y?' selected':''}>${v}</option>`).join('');
+  const lidosAno=S.books.filter(b=>b.anoLeitura===y).length,meta=S.metas.anual[y]||0;
+  $('gLidos').textContent=lidosAno;$('gDe').textContent=meta?`de ${meta} livros em ${y}`:`livros lidos em ${y}`;
+  $('gBar').style.width=meta?Math.min(100,Math.round(lidosAno/meta*100))+'%':'0';
+  if(document.activeElement!==$('metaAno'))$('metaAno').value=meta||'';
+  let t='Defina uma meta para acompanhar.';
+  if(meta){const f=meta-lidosAno;
+    if(f<=0)t=`Meta batida${lidosAno>meta?`, com ${lidosAno-meta} a mais`:''}. Que tal subir a régua para o próximo ano?`;
+    else if(y===thisYear){const sem=Math.max(1,Math.ceil((new Date(y,11,31)-new Date())/(7*864e5)));t=`Faltam ${f}: cerca de 1 livro a cada ${Math.max(1,Math.round(sem/f))} semana(s) até o fim do ano.`}
+    else t=`Faltam ${f} para a meta.`}
+  $('gTxt').textContent=t;
+  const lidos=S.books.filter(b=>b.lido).length,mv=S.metas.vida||0;
+  $('vLidos').textContent=lidos;$('vDe').textContent=mv?`de ${mv} livros`:'livros lidos';
+  $('vBar').style.width=mv?Math.min(100,Math.round(lidos/mv*100))+'%':'0';
+  if(document.activeElement!==$('metaVida'))$('metaVida').value=mv||'';
+  $('vTxt').textContent=mv?`${Math.round(lidos/mv*100)}% do caminho${mv>lidos?`, faltam ${mv-lidos}`:''}.`:'Quantos livros você quer ler na vida?';
+  const fila=S.books.filter(b=>b.tenho&&!b.lido).length,ritmoAno=S.books.filter(b=>b.anoLeitura===thisYear).length||S.books.filter(b=>b.anoLeitura===thisYear-1).length;
+  $('fila').textContent=fila;
+  $('filaTxt').textContent=ritmoAno?`No ritmo de ${ritmoAno} livros por ano, você leva cerca de ${nf.format(fila/ritmoAno)} anos para ler tudo o que já tem (sem comprar mais nenhum).`:'';
+}
+function renderLidos(){
+  const lidos=S.books.filter(b=>b.lido),by=new Map();
+  lidos.forEach(b=>{const k=b.anoLeitura||0;if(!by.has(k))by.set(k,[]);by.get(k).push(b)});
+  const ks=[...by.keys()].sort((a,b)=>(b||0)-(a||0)).sort((a,b)=>(a===0)-(b===0));
+  $('lidosTxt').textContent=`${lidos.length} livros lidos no total. Clique numa capa para editar ou anotar o ano.`;
+  $('lidos').innerHTML=ks.map(k=>{const bs=by.get(k);return `<div class="yr">${k?k:'Ano não anotado'}<small>${bs.length} ${bs.length===1?'livro':'livros'}</small></div><div class="done">${bs.map(b=>`<button type="button" data-open="${esc(b.id)}" title="${esc(b.titulo)}">${cover(b)}${b.nota?`<span class="st" aria-label="nota ${b.nota}">${starTxt(b.nota)}</span>`:''}</button>`).join('')}</div>`}).join('');
+}
+const PRI={alta:0,media:1,baixa:2},PRIL={alta:'Prioridade alta',media:'Prioridade média',baixa:'Prioridade baixa'};
+function renderWish(){
+  const ws=S.books.filter(b=>b.desejo&&!b.tenho),o=$('wOrd').value;
+  ws.sort((a,b)=>o==='titulo'?a.titulo.localeCompare(b.titulo,'pt'):o==='data'?(b.dataDesejo||'').localeCompare(a.dataDesejo||''):(PRI[a.prioridade||'media']-PRI[b.prioridade||'media'])||a.titulo.localeCompare(b.titulo,'pt'));
+  const alta=ws.filter(b=>b.prioridade==='alta').length;
+  $('wTxt').textContent=ws.length?`${ws.length} livro${ws.length>1?'s':''} na lista${alta?`, ${alta} com prioridade alta`:''}. Quando comprar, clique em “Comprei” e ele vai para a estante.`:'';
+  $('wl').innerHTML=ws.length?ws.map(b=>{const q=encodeURIComponent([b.titulo,b.autor].filter(Boolean).join(' '));const p=b.prioridade||'media';return `<article class="wi"><button type="button" class="bk" data-open="${esc(b.id)}" style="width:auto" aria-label="Editar ${esc(b.titulo)}">${cover(b)}</button><div><h3>${esc(b.titulo)}</h3><div class="who">${esc(b.autor||'')}</div><span class="pri-${p[0]}">${PRIL[p]}</span>${b.obs?`<p class="obs">${esc(b.obs)}</p>`:''}<div class="acts2"><button type="button" data-comprei="${esc(b.id)}">Comprei</button><a href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">Ver preços ↗</a><a href="https://www.estantevirtual.com.br/busca?q=${q}" target="_blank" rel="noopener">Sebos ↗</a></div></div></article>`}).join(''):'<p class="lab">Sua lista está vazia. Use “Adicionar desejo” para guardar os livros que você quer comprar. A capa é opcional aqui.</p>';
+}
+function renderRevs(){
+  const rs=S.books.filter(b=>b.lido&&(b.nota||b.resenha)).sort((a,b)=>(b.dataResenha||'').localeCompare(a.dataResenha||'')||(b.nota||0)-(a.nota||0));
+  const sem=S.books.filter(b=>b.lido&&!b.nota&&!b.resenha).length;
+  $('revsTxt').textContent=rs.length?`${rs.length} livros avaliados.${sem?` ${sem} lidos ainda sem nota: abra um deles em “Já lidos” para avaliar.`:''}`:'Quando terminar um livro, o site pede uma nota e uma resenha. Você também pode avaliar qualquer livro já lido clicando na capa.';
+  $('revs').innerHTML=rs.map(b=>`<button type="button" class="rv" data-open="${esc(b.id)}">${cover(b)}<span><h3>${esc(b.titulo)}</h3><span class="st">${starTxt(b.nota||0)}${b.dataResenha?` <span class="lab">· ${fmtD(parseD(b.dataResenha))}</span>`:''}</span>${b.resenha?`<p>${esc(b.resenha)}</p>`:''}</span></button>`).join('');
+}
+function cols(el,data,metaFn){
+  const mx=Math.max(1,...data.map(d=>Math.max(d.v,metaFn?metaFn(d)||0:0)));
+  el.innerHTML=data.map(d=>`<div><span>${d.v||''}</span><b style="height:${Math.round(d.v/mx*110)}px"></b><span>${esc(d.l)}</span></div>`).join('');
+}
+function renderAnalise(){
+  const lidos=S.books.filter(b=>b.lido),porAno={};
+  lidos.forEach(b=>{if(b.anoLeitura)porAno[b.anoLeitura]=(porAno[b.anoLeitura]||0)+1});
+  const anos=Object.keys(porAno).map(Number).sort();
+  cols($('cAno'),anos.slice(-6).map(a=>({l:String(a),v:porAno[a]})));
+  $('cAnoTxt').textContent=anos.length?`${lidos.length-Object.values(porAno).reduce((a,b)=>a+b,0)} livros lidos sem ano anotado ficam fora do gráfico.`:'Anote o ano de leitura para ver a evolução.';
+  const comFim=lidos.filter(b=>b.fim&&parseD(b.fim).getFullYear()===thisYear),pm=Array(12).fill(0);
+  comFim.forEach(b=>pm[parseD(b.fim).getMonth()]++);
+  $('cMesT').textContent=`Livros por mês em ${thisYear}`;
+  cols($('cMes'),MESES.map((l,i)=>({l,v:pm[i]})));
+  const semData=S.books.filter(b=>b.anoLeitura===thisYear).length-comFim.length;
+  $('cMesTxt').textContent=comFim.length?(semData>0?`${semData} livros de ${thisYear} não têm data de término e não aparecem aqui.`:''):'Aparece conforme você marca “Terminei” nos livros em leitura: a data fica registrada sozinha.';
+  const gen={};lidos.forEach(b=>{const g=b.genero||'Sem gênero';gen[g]=(gen[g]||0)+1});
+  const gs=Object.entries(gen).sort((a,b)=>b[1]-a[1]),gm=Math.max(1,...gs.map(g=>g[1]));
+  $('cGen').innerHTML=gs.map(([g,v])=>`<div class="hbar"><span>${esc(g)}</span><span class="t"><i style="width:${Math.round(v/gm*100)}%"></i></span><span>${v}</span></div>`).join('');
+  const ins=[];
+  const a1=porAno[thisYear]||0,a0=porAno[thisYear-1]||0;
+  if(a0&&a1)ins.push(a1>=a0?`Você leu ${a1} livros em ${thisYear}, contra ${a0} em ${thisYear-1}: ${a1===a0?'o mesmo ritmo':`${Math.round((a1/a0-1)*100)}% a mais`}.`:`Em ${thisYear} foram ${a1} livros, contra ${a0} em ${thisYear-1}: ${Math.round((1-a1/a0)*100)}% a menos até agora.`);
+  const meta=S.metas.anual[thisYear];
+  if(a1){const doy=dayDiff(new Date(thisYear,0,1),new Date())+1,proj=Math.round(a1/doy*365);ins.push(`Seu ritmo em ${thisYear} é de ${nf.format(a1/doy*30.4)} livros por mês${meta?`; a meta era ${meta}`:''}. Nesse passo o ano fecha com cerca de ${proj}.`)}
+  if(gs.length){const [g,v]=gs[0];ins.push(`${g} é o gênero mais presente nas suas leituras (${v} de ${lidos.length}, ${Math.round(v/lidos.length*100)}%).`)}
+  const gAno={};S.books.filter(b=>b.anoLeitura===thisYear).forEach(b=>{gAno[b.genero]=(gAno[b.genero]||0)+1});
+  const topAno=Object.entries(gAno).sort((a,b)=>b[1]-a[1])[0];if(topAno&&gs.length&&topAno[0]!==gs[0][0])ins.push(`Em ${thisYear} o destaque mudou para ${topAno[0]} (${topAno[1]} livros).`);
+  const meusGen={};S.books.filter(b=>b.tenho&&!b.lido).forEach(b=>{meusGen[b.genero]=(meusGen[b.genero]||0)+1});
+  const topFila=Object.entries(meusGen).sort((a,b)=>b[1]-a[1])[0];if(topFila)ins.push(`A maior parte da fila é de ${topFila[0]}: ${topFila[1]} livros seus ainda não lidos.`);
+  const dur=lidos.filter(b=>b.inicio&&b.fim).map(b=>dayDiff(parseD(b.inicio),parseD(b.fim))+1);
+  if(dur.length)ins.push(`Você leva em média ${Math.round(dur.reduce((a,b)=>a+b,0)/dur.length)} dias para terminar um livro (${dur.length} com datas registradas).`);
+  const pags=lidos.filter(b=>b.pagTotal||b.paginas).map(b=>b.pagTotal||b.paginas);
+  if(pags.length)ins.push(`${pags.reduce((a,b)=>a+b,0).toLocaleString('pt-BR')} páginas lidas nos ${pags.length} livros com número de páginas anotado.`);
+  const lendo=S.books.filter(b=>b.lendo).map(pace).filter(p=>p.rit);
+  if(lendo.length)ins.push(`Somando os livros em leitura, você está lendo cerca de ${Math.round(lendo.reduce((a,p)=>a+p.rit,0))} páginas por dia.`);
+  const notas=lidos.filter(b=>b.nota);
+  if(notas.length){const m=notas.reduce((a,b)=>a+b.nota,0)/notas.length;ins.push(`Sua nota média é ${nf.format(m)} de 5 (${notas.length} livros avaliados).`);
+    const top=notas.filter(b=>b.nota===5).map(b=>b.titulo);if(top.length)ins.push(`Nota máxima: ${top.slice(0,4).join(', ')}${top.length>4?` e mais ${top.length-4}`:''}.`);
+    const gn={};notas.forEach(b=>{const g=b.genero||'Sem gênero';(gn[g]=gn[g]||[]).push(b.nota)});const gm=Object.entries(gn).filter(([,v])=>v.length>=2).map(([g,v])=>[g,v.reduce((a,b)=>a+b,0)/v.length]).sort((a,b)=>b[1]-a[1]);
+    if(gm.length>1)ins.push(`O gênero que você avalia melhor é ${gm[0][0]} (média ${nf.format(gm[0][1])}).`)}
+  if(!ins.length)ins.push('Ainda há poucos dados. Anote anos de leitura, datas e páginas para a análise aparecer.');
+  $('insights').innerHTML=ins.map(t=>`<li>${esc(t)}</li>`).join('');
+}
+function render(){
+  const meus=S.books.filter(b=>b.tenho),lidos=S.books.filter(b=>b.lido).length,lendo=S.books.filter(b=>b.lendo).length;
+  $('sub').textContent=`${meus.length} livros na estante · ${lidos} lidos na vida${lendo?` · ${lendo} em leitura`:''}`;
+  $('foot').textContent=`${S.books.length} livros cadastrados no total.`;
+  $('generos').innerHTML=[...new Set(S.books.map(b=>b.genero).filter(Boolean))].sort().map(g=>`<option value="${esc(g)}">`).join('');
+  renderAcervo();renderGoals();renderReading();renderLidos();renderRevs();renderWish();renderAnalise();
+}
+
+/* ---------- Abas ---------- */
+function route(){
+  const v=location.hash==='#leituras'?'leituras':location.hash==='#desejos'?'desejos':'acervo';
+  [['acervo','vAcervo','tAcervo'],['leituras','vLeituras','tLeituras'],['desejos','vDesejos','tDesejos']].forEach(([k,sec,tab])=>{$(sec).classList.toggle('hide',v!==k);$(tab).setAttribute('aria-current',v===k?'page':'false')});
+}
+window.addEventListener('hashchange',route);route();
+
+/* ---------- Salvar ---------- */
+const setSync=t=>$('sync').textContent=t;
+function save(){clearTimeout(tSave);tSave=setTimeout(()=>{tSave=null;flush()},700)}
+let synced=null,syncedMetas='',canSave=false;
+function markSynced(st){synced={};for(const b of st.books)synced[b.id]=JSON.stringify(b);syncedMetas=JSON.stringify(st.metas)}
+function stamp(){
+  const now=Date.now();S.del=S.del||{};
+  if(synced){const ids=new Set(S.books.map(b=>b.id));
+    for(const b of S.books){const c=JSON.stringify(b);if(synced[b.id]!==c){b.u=now}}
+    for(const id in synced)if(!ids.has(id))S.del[id]=now;
+    if(JSON.stringify(S.metas)!==syncedMetas)S.metasU=now}
+}
+function mergeState(srv,loc){
+  const del=Object.assign({},srv.del||{});for(const[k,v]of Object.entries(loc.del||{}))del[k]=Math.max(del[k]||0,v);
+  const sm=new Map((srv.books||[]).map(b=>[b.id,b])),lm=new Map(loc.books.map(b=>[b.id,b])),out=[];
+  const order=[...loc.books.map(b=>b.id),...(srv.books||[]).map(b=>b.id).filter(id=>!lm.has(id))];
+  for(const id of order){const a=sm.get(id),b=lm.get(id);let pick=a&&b?((b.u||0)>(a.u||0)?b:a):(a||b);
+    if(del[id]&&del[id]>=(pick.u||0))continue;out.push(pick)}
+  const lmU=loc.metasU||0,smU=srv.metasU||0;
+  return {v:2,books:out,metas:lmU>smU?loc.metas:(srv.metas||loc.metas),metasU:Math.max(lmU,smU),migr:Math.max(srv.migr||0,loc.migr||0),del};
+}
+async function flush(){
+  if(mode==='local'){try{localStorage.setItem(KEY,JSON.stringify(S));setSync('Salvo neste navegador')}catch(e){setSync('Não foi possível salvar')}return}
+  if(!ref)return;
+  if(!canSave){again=true;setSync('Esperando os dados carregarem…');return}
+  if(saving){again=true;return}
+  saving=true;setSync('Salvando…');
+  try{
+    stamp();
+    const snap=await ref.get();
+    const out=snap.exists?mergeState(JSON.parse(JSON.stringify(snap.data())),S):S;
+    await ref.set(JSON.parse(JSON.stringify(out)));
+    const keep=new Map(S.books.map(b=>[b.id,b]));
+    S={...out,books:out.books.map(b=>{const l=keep.get(b.id);return l&&(l.u||0)>=(b.u||0)?l:b})};
+    markSynced(S);setSync('Tudo salvo');render();
+  }catch(e){setSync(e&&e.code==='quota_exceeded'?'Espaço cheio: não salvou':'Não salvou, tente de novo')}
+  saving=false;if(again){again=false;flush()}
+}
+
+/* ---------- Formulário ---------- */
+function openForm(b,preset){
+  editing=b||null;pendingCapa=undefined;
+  const x=b||Object.assign({titulo:'',autor:'',genero:'',editora:'',anoEdicao:null,paginas:null,isbn:'',tenho:true,lido:false,lendo:false,quero:false,confirmado:true,anoLeitura:null},preset||{});
+  $('dTitle').textContent=b?b.titulo:(x.desejo?'Novo desejo':'Novo livro');
+  $('fTitulo').value=x.titulo||'';$('fAutor').value=x.autor||'';$('fGenero').value=x.genero||'';$('fEditora').value=x.editora||'';
+  $('fAnoEd').value=x.anoEdicao??'';$('fPag').value=x.pagTotal||x.paginas||'';$('fIsbn').value=x.isbn||'';
+  curNota=x.nota||0;drawStars();$('fResenha').value=x.resenha||'';$('revMsg').textContent='';$('fTenho').checked=!!x.tenho;$('fLendo').checked=!!x.lendo;$('fLido').checked=!!x.lido;$('fQuero').checked=!!x.quero;$('fConf').checked=!!x.confirmado;$('fAnoLeit').value=x.anoLeitura??'';$('fDesejo').checked=!!x.desejo;$('fPri').value=x.prioridade||'media';$('fObs').value=x.obs||'';
+  $('btnDel').style.visibility=b?'visible':'hidden';$('btnDel').textContent='Excluir';$('btnDel').dataset.c='';
+  $('fErr').textContent='';$('capMsg').textContent=assets?(b||x.desejo?'':'A foto da capa é obrigatória para livros novos.'):'Para enviar fotos de capa, entre com a sua conta (modo local não guarda fotos).';
+  $('capLbl').classList.toggle('hide',!assets);$('fFile').value='';
+  drawCapa();updLink();toggleAno();
+  $('ov').classList.add('on');setTimeout(()=>$('fTitulo').focus(),30);
+}
+let curNota=0;
+function drawStars(){$('fStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===curNota}" aria-label="${n} estrela${n>1?'s':''}" data-n="${n}" class="${n<=curNota?'on':''}">★</button>`).join('')}
+const starTxt=n=>n?'★'.repeat(n)+'☆'.repeat(5-n):'';
+function drawCapa(){
+  const cur=pendingCapa!==undefined?pendingCapa:(editing&&editing.capa);
+  const fake={id:editing?editing.id:'novo',titulo:$('fTitulo').value||'Novo livro',autor:$('fAutor').value,capa:cur};
+  $('fCapa').innerHTML=cover(fake);$('capTxt').textContent=cur?'Trocar foto da capa':'Adicionar foto da capa';
+}
+function closeForm(){$('ov').classList.remove('on');editing=null;pendingCapa=undefined}
+function updLink(){const q=[$('fTitulo').value,$('fAutor').value,$('fIsbn').value].filter(Boolean).join(' ');$('gLink').href='https://www.google.com/search?tbm=bks&q='+encodeURIComponent(q||'livros')}
+function toggleAno(){$('wishWrap').style.display=$('fDesejo').checked?'grid':'none';const l=$('fLido').checked;$('anoWrap').style.display=l?'flex':'none';$('revWrap').style.display=l?'block':'none'}
+function shrink(file){
+  return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const h=Math.min(720,img.naturalHeight),w=Math.round(img.naturalWidth*h/img.naturalHeight),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85)};
+    img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};img.src=u});
+}
+$('fFile').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f||!assets)return;
+  $('capMsg').textContent='Enviando a foto…';$('fErr').textContent='';
+  try{const blob=await shrink(f);const r=await assets.upload(blob);pendingCapa=r.id;$('capMsg').textContent='Foto pronta. Clique em Salvar.';drawCapa()}
+  catch(err){$('capMsg').textContent='Não consegui enviar essa imagem. Tente outra foto.'}
+});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('fTitulo').value.trim();
+  if(!t){$('fErr').textContent='Escreva pelo menos o título.';$('fTitulo').focus();return}
+  const capa=pendingCapa!==undefined?pendingCapa:(editing?editing.capa:null);
+  if(!editing&&!capa&&assets&&!$('fDesejo').checked){$('fErr').textContent='Adicione a foto da capa antes de salvar.';return}
+  const lido=$('fLido').checked,lendo=lido?false:$('fLendo').checked,pag=num($('fPag').value);
+  const d={titulo:t,autor:$('fAutor').value.trim(),genero:$('fGenero').value.trim(),editora:$('fEditora').value.trim(),anoEdicao:num($('fAnoEd').value),paginas:pag,pagTotal:pag,isbn:$('fIsbn').value.trim(),tenho:$('fTenho').checked,lido,lendo,quero:(lido||lendo)?false:$('fQuero').checked,confirmado:$('fConf').checked,anoLeitura:lido?num($('fAnoLeit').value):null,capa:capa||null,nota:lido?(curNota||null):null,resenha:lido?$('fResenha').value.trim():'',desejo:$('fDesejo').checked&&!$('fTenho').checked,prioridade:$('fPri').value,obs:$('fObs').value.trim()};
+  if(d.desejo&&!(editing&&editing.desejo))d.dataDesejo=today();
+  if(d.resenha&&(!editing||editing.resenha!==d.resenha))d.dataResenha=today();
+  if(lendo&&!(editing&&editing.lendo)){d.inicio=d.inicio||today();d.pagAtual=d.pagAtual||0}
+  if(editing)Object.assign(editing,d);else S.books.push({id:'b'+Date.now().toString(36),...d});
+  closeForm();render();save();
+});
+$('btnDel').addEventListener('click',()=>{const b=$('btnDel');if(!b.dataset.c){b.dataset.c='1';b.textContent='Confirmar exclusão';return}S.books=S.books.filter(x=>x!==editing);closeForm();render();save()});
+$('btnCancel').addEventListener('click',closeForm);
+$('fStars').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;curNota=curNota===n?0:n;drawStars()});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeForm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeForm()});
+['fTitulo','fAutor','fIsbn'].forEach(i=>$(i).addEventListener('input',()=>{updLink();if(i!=='fIsbn')drawCapa()}));
+$('fTitulo').addEventListener('input',()=>$('fErr').textContent='');
+$('fLido').addEventListener('change',toggleAno);$('fDesejo').addEventListener('change',()=>{if($('fDesejo').checked)$('fTenho').checked=false;toggleAno()});$('fTenho').addEventListener('change',()=>{if($('fTenho').checked){$('fDesejo').checked=false;toggleAno()}});
+$('btnAdd').addEventListener('click',()=>openForm(null));
+
+/* ---------- Eventos das abas ---------- */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open],.bk[data-id]');
+  if(o&&!e.target.closest('input')){const id=o.dataset.open||o.dataset.id;const b=S.books.find(x=>x.id===id);if(b){openForm(b);return}}
+  const f=e.target.closest('[data-fim]');
+  if(f){const b=S.books.find(x=>x.id===f.dataset.fim);if(b){b.lendo=false;b.lido=true;b.quero=false;b.fim=today();b.anoLeitura=thisYear;if(b.pagTotal)b.pagAtual=b.pagTotal;render();save();openForm(b);$('revMsg').textContent='Terminou! Que nota você dá?';setTimeout(()=>{$('revWrap').scrollIntoView({block:'center'});$('fResenha').focus()},60)}}
+});
+$('reading').addEventListener('change',e=>{
+  const i=e.target.closest('input[data-k]');if(!i)return;
+  const b=S.books.find(x=>x.id===i.closest('[data-id]').dataset.id);if(!b)return;
+  const k=i.dataset.k;
+  if(k==='inicio'){
+    const d=parseD(i.value),ok=d&&d.getFullYear()>=1950&&d<=parseD(today());
+    if(i.value&&!ok){i.setCustomValidity('Use uma data até hoje');return}
+    i.setCustomValidity('');b.inicio=i.value||null;save();dirtyCard=true;return;
+  }
+  let v=num(i.value);if(v!=null&&v<0)v=0;b[k]=v;if(k==='pagTotal')b.paginas=v;if(k==='pagAtual'&&b.pagTotal&&v>b.pagTotal)b.pagAtual=b.pagTotal;
+  render();save();
+});
+let dirtyCard=false;
+$('reading').addEventListener('focusout',e=>{
+  if(!dirtyCard)return;
+  setTimeout(()=>{if(!$('reading').contains(document.activeElement)||!document.activeElement.matches('input[type=date]')){dirtyCard=false;render()}},0);
+});
+$('btnWish').addEventListener('click',()=>openForm(null,{desejo:true,tenho:false,confirmado:false,prioridade:'media'}));
+$('wOrd').addEventListener('change',renderWish);
+$('wl').addEventListener('click',e=>{const c=e.target.closest('[data-comprei]');if(!c)return;const b=S.books.find(x=>x.id===c.dataset.comprei);if(!b)return;b.desejo=false;b.tenho=true;b.dataCompra=today();render();save();openForm(b);$('capMsg').textContent=b.capa?'':'Chegou! Que tal adicionar a foto da capa?'});
+$('btnLer').addEventListener('click',()=>{const b=S.books.find(x=>x.id===$('selLer').value);if(!b)return;b.lendo=true;b.quero=false;b.inicio=today();b.pagAtual=0;if(b.paginas&&!b.pagTotal)b.pagTotal=b.paginas;render();save()});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderAcervo()});
+$('q').addEventListener('input',renderAcervo);
+$('grp').addEventListener('change',renderAcervo);
+$('ano').addEventListener('change',renderGoals);
+$('metaAno').addEventListener('input',()=>{const v=num($('metaAno').value),y=+$('ano').value;if(v)S.metas.anual[y]=v;else delete S.metas.anual[y];renderGoals();renderAnalise();save()});
+$('metaVida').addEventListener('input',()=>{S.metas.vida=num($('metaVida').value);renderGoals();save()});
+$('btnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('btnCopy').textContent='Backup copiado'}catch(e){$('restore').value=JSON.stringify(S);$('restore').closest('details').open=true;$('restMsg').textContent='Copie o texto da caixa acima.'}setTimeout(()=>$('btnCopy').textContent='Copiar backup',2500)});
+$('btnRestore').addEventListener('click',()=>{try{const d=JSON.parse($('restore').value);if(!Array.isArray(d.books))throw 0;S={v:2,books:d.books,metas:d.metas||{anual:{},vida:null}};render();save();$('restMsg').textContent=`Restaurado: ${d.books.length} livros.`;$('restore').value=''}catch(e){$('restMsg').textContent='Esse texto não parece um backup da estante.'}});
+$('restore').addEventListener('input',()=>$('restMsg').textContent='');
+
+/* ---------- Carregar ---------- */
+function useLocal(msg){mode='local';try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.books))S=d}catch(e){}if(!S.metas)S.metas={anual:{},vida:null};if(migrate())save();setSync(msg);render()}
+let sb=null,uid=null;
+async function start(user){
+  uid=user.id;mode='db';$('login').classList.remove('on');$('btnSair').classList.remove('hide');$('quem').textContent=user.email||'';
+  ref={get:async()=>{const {data,error}=await sb.from('estante').select('dados').eq('user_id',uid).maybeSingle();if(error)throw error;return data?{exists:true,data:()=>data.dados}:{exists:false}},
+       set:async d=>{const {error}=await sb.from('estante').upsert({user_id:uid,dados:d,updated_at:new Date().toISOString()});if(error)throw error}};
+  assets={upload:async blob=>{const path=uid+'/'+Date.now().toString(36)+'.jpg';const {error}=await sb.storage.from('capas').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return {id:sb.storage.from('capas').getPublicUrl(path).data.publicUrl}}};
+  setSync('Abrindo a estante…');await pull(true);
+}
+async function pull(first){
+  if(!ref||saving||tSave||$('ov').classList.contains('on'))return;
+  try{
+    const s=await ref.get();
+    if(s.exists){const d=JSON.parse(JSON.stringify(s.data()));S={v:2,books:d.books||[],metas:d.metas||{anual:{},vida:null},metasU:d.metasU||0,migr:d.migr||0,del:d.del||{}};if(!S.metas.anual)S.metas.anual={}}
+    markSynced(S);canSave=true;setSync('Tudo salvo');render();
+    if(s.exists&&migrate())save();
+  }catch(e){setSync('Sem conexão com o banco. Recarregue a página.');if(first)render()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='db')pull()});
+$('lForm').addEventListener('submit',async e=>{
+  e.preventDefault();const em=$('lEmail').value.trim(),pw=$('lSenha').value;
+  if(!em||pw.length<6){$('lMsg').textContent='Preencha o e-mail e uma senha com pelo menos 6 caracteres.';return}
+  $('lMsg').textContent='Entrando…';
+  const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(error){$('lMsg').textContent=/confirm/i.test(error.message)?'Confirme o seu e-mail pelo link que chegou e tente de novo.':'E-mail ou senha incorretos.';return}
+  $('lMsg').textContent='';start(data.user);
+});
+$('lCriar').addEventListener('click',async()=>{
+  const em=$('lEmail').value.trim(),pw=$('lSenha').value;
+  if(!em||pw.length<6){$('lMsg').textContent='Preencha o e-mail e uma senha com pelo menos 6 caracteres.';return}
+  const {data,error}=await sb.auth.signUp({email:em,password:pw});
+  if(error){$('lMsg').textContent='Não consegui criar a conta: '+error.message;return}
+  if(data.session)start(data.user);else $('lMsg').textContent='Conta criada. Abra o link de confirmação que chegou no seu e-mail e depois clique em Entrar.';
+});
+['lEmail','lSenha'].forEach(i=>$(i).addEventListener('input',()=>$('lMsg').textContent=''));
+$('btnSair').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+(async()=>{
+  const C=window.ESTANTE_CONFIG||{};
+  if(!C.supabaseUrl||!C.supabaseKey||!window.supabase){useLocal('Modo local: salvando só neste navegador');return}
+  sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+  const {data:{session}}=await sb.auth.getSession();
+  if(session)start(session.user);else{$('login').classList.add('on');render()}
+})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
