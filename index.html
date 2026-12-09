@@ -647,8 +647,7 @@ function renderAcervo(){
     list.sort((a,b)=>mixOrd.get(a.id)-mixOrd.get(b.id));const per=14;
     const sem=S.books.filter(b=>b.tenho&&!capaUrl(b)).length;$('semCapa').textContent=sem?`${sem} livros ainda sem foto da capa`:'';
     if(!list.length){$('shelves').innerHTML='<p class="empty">Nenhum livro com esse filtro.</p>';return}
-    const sh=[];for(let i=0;i<list.length;i+=per)sh.push(list.slice(i,i+per));
-    $('shelves').innerHTML=sh.map((bs,i)=>`<section class="case"><h2>Prateleira ${i+1}<small>${bs.length} ${bs.length===1?'livro':'livros'}</small></h2><div class="inner">${bs.map(bkHtml).join('')}</div><div class="plank"></div></section>`).join('');return}
+    $('shelves').innerHTML=`<section class="case"><h2>Misturado<small>${list.length} ${list.length===1?'livro':'livros'}</small></h2><div class="inner">${list.map(bkHtml).join('')}</div><div class="plank"></div></section>`;return}
   const key=b=>g==='autor'?norm((b.autor||'').split(' e ')[0].split(' ').slice(-1)[0]+b.titulo):norm(b.autor+b.titulo);
   list.sort((a,b)=>key(a)<key(b)?-1:1).forEach(b=>{const k=groupKey(b,g);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(b)});
   let keys=[...groups.keys()].sort((a,b)=>a.localeCompare(b,'pt'));
@@ -792,7 +791,7 @@ function renderGoals(){
   const lid=S.books.filter(b=>b.anoLeitura===thisYear).length,doy=dayDiff(new Date(thisYear,0,1),new Date())+1,proj=lid?Math.round(lid/doy*(new Date(thisYear,1,29).getDate()===29?366:365)):null;
   $('kpis').innerHTML=[
     ['Páginas',tem?rnd(p7):'–','nos últimos 7 dias'],
-    ['Média diária',tem?nf.format(p30/span):'–',span<30?`páginas por dia desde ${fmtS(st0)}`:'páginas, últimos 30 dias'],
+    ['Média diária',tem?nf.format(p30/span):'–',''],
     ['Sequência',tem?seq:'–',seq===1?'dia seguido com anotação':'dias seguidos com anotação'],
     ['Projeção',proj??'–',`livros até o fim de ${thisYear}`]
   ].map(([e,v,s])=>`<div><span class="eb">${e}</span><div><b class="num">${v}</b><small>${s}</small></div></div>`).join('');
