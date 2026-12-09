@@ -678,9 +678,9 @@ function daily(b,dist=distrib){
     for(let k=1;k<=n;k++){const dd=addD(a.d,k),o=out.get(dd)||{v:0,e:false,g:1,src:[]};o.v+=per;if(n>1&&per>0)o.e=true;if(per>0)o.src.push(b.titulo);out.set(dd,o)}}
   return out;
 }
-function dailyAll(books){
+function dailyAll(books,dist=distrib){
   const out=new Map();
-  for(const b of books)for(const[d,o]of daily(b)){const t=out.get(d)||{v:0,e:false,g:1,src:[]};t.v+=o.v;t.e=t.e||o.e;t.g=Math.max(t.g,o.g||1);t.src.push(...o.src);out.set(d,t)}
+  for(const b of books)for(const[d,o]of daily(b,dist)){const t=out.get(d)||{v:0,e:false,g:1,src:[]};t.v+=o.v;t.e=t.e||o.e;t.g=Math.max(t.g,o.g||1);t.src.push(...o.src);out.set(d,t)}
   return out;
 }
 function series(map,start,end){const r=[];for(let d=start;d<=end;d=addD(d,1)){const o=map.get(d);r.push({d,v:o?o.v:0,e:o?o.e:false,g:o?o.g||1:1,src:o?o.src:[]})}return r}
@@ -776,7 +776,7 @@ function renderGoals(){
     else t=`${lidosAno} de ${meta} em ${y}.`}
   $('gTxt').textContent=t;
   /* indicadores de páginas */
-  const hj=today(),all=dailyAll(S.books.filter(b=>(b.log||[]).length>1));
+  const hj=today(),all=dailyAll(S.books.filter(b=>(b.log||[]).length>1),true);
   const s7=series(all,addD(hj,-6),hj),s30=series(all,addD(hj,-29),hj);
   const p7=s7.reduce((a,x)=>a+x.v,0),p30=s30.reduce((a,x)=>a+x.v,0),tem=all.size>0;
   const rdS=readDays(S.books);let seq=0;{let d=rdS.has(hj)?hj:addD(hj,-1);while(rdS.has(d)){seq++;d=addD(d,-1)}}
