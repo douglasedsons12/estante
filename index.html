@@ -791,7 +791,7 @@ function renderGoals(){
   const lid=S.books.filter(b=>b.anoLeitura===thisYear).length,doy=dayDiff(new Date(thisYear,0,1),new Date())+1,proj=lid?Math.round(lid/doy*(new Date(thisYear,1,29).getDate()===29?366:365)):null;
   $('kpis').innerHTML=[
     ['Páginas',tem?rnd(p7):'–','nos últimos 7 dias'],
-    ['Média diária',tem?nf.format(p30/span):'–',''],
+    ['Média diária',tem?nf.format(p30/span):'–',span<30?'páginas por dia desde que você começou a anotar':'páginas por dia no último mês'],
     ['Sequência',tem?seq:'–',seq===1?'dia seguido com anotação':'dias seguidos com anotação'],
     ['Projeção',proj??'–',`livros até o fim de ${thisYear}`]
   ].map(([e,v,s])=>`<div><span class="eb">${e}</span><div><b class="num">${v}</b><small>${s}</small></div></div>`).join('');
