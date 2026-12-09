@@ -787,11 +787,11 @@ function renderGoals(){
   const hj=today(),all=dailyAll(S.books),st0=trackStart(),tem=!!st0;
   const span=st0?Math.min(30,dayDiff(parseD(st0),parseD(hj))+1):30;
   const p7=series(all,addD(hj,-6),hj).reduce((a,x)=>a+x.v,0),p30=series(all,addD(hj,-(span-1)),hj).reduce((a,x)=>a+x.v,0);
-  const rdS=readDays(S.books);let seq=0;{let d=rdS.has(hj)?hj:addD(hj,-1);while(rdS.has(d)){seq++;d=addD(d,-1)}}
+  const rdS=readDays(S.books),nAn=series(all,addD(hj,-(span-1)),hj).filter(x=>rdS.has(x.d)).length;let seq=0;{let d=rdS.has(hj)?hj:addD(hj,-1);while(rdS.has(d)){seq++;d=addD(d,-1)}}
   const lid=S.books.filter(b=>b.anoLeitura===thisYear).length,doy=dayDiff(new Date(thisYear,0,1),new Date())+1,proj=lid?Math.round(lid/doy*(new Date(thisYear,1,29).getDate()===29?366:365)):null;
   $('kpis').innerHTML=[
     ['Páginas',tem?rnd(p7):'–','nos últimos 7 dias'],
-    ['Média diária',tem?nf.format(p30/span):'–',span<30?'páginas por dia desde que você começou a anotar':'páginas por dia no último mês'],
+    ['Média diária',tem&&nAn?nf.format(p30/nAn):'–','páginas por dia anotado'],
     ['Sequência',tem?seq:'–',seq===1?'dia seguido com anotação':'dias seguidos com anotação'],
     ['Projeção',proj??'–',`livros até o fim de ${thisYear}`]
   ].map(([e,v,s])=>`<div><span class="eb">${e}</span><div><b class="num">${v}</b><small>${s}</small></div></div>`).join('');
