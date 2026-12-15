@@ -841,7 +841,7 @@ function barChart(el,days){
   let g='';
   for(const t of[0,mx/2,mx])g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${t?LINE:'#d6d6d6'}"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">${rnd(t)}</text>`;
   days.forEach((d,i)=>{if(d.v<0.5)return;const x=L+i*bw+(bw-w)/2,h=Math.max(1.5,d.v/mx*ih),r=Math.min(4,w/2,h);
-    g+=`<path data-b="${i}" d="M${x},${T+ih}V${T+ih-h+r}Q${x},${T+ih-h} ${x+r},${T+ih-h}H${x+w-r}Q${x+w},${T+ih-h} ${x+w},${T+ih-h+r}V${T+ih}Z" fill="${d.e?'url(#htch)':RED}"/>${d.g>1&&!d.e?`<circle cx="${x+w/2}" cy="${T+ih-h-6}" r="2.6" fill="${INK}"/>`:''}`});
+    g+=`<path data-b="${i}" d="M${x},${T+ih}V${T+ih-h+r}Q${x},${T+ih-h} ${x+r},${T+ih-h}H${x+w-r}Q${x+w},${T+ih-h} ${x+w},${T+ih-h+r}V${T+ih}Z" fill="${d.e?'url(#htch)':RED}"/>`});
   const step=Math.max(1,Math.ceil(n/Math.max(2,Math.floor(iw/62))));
   for(let i=n-1;i>=0;i-=step)g+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${i===n-1?'hoje':fmtS(days[i].d)}</text>`;
   days.forEach((d,i)=>{g+=`<rect data-h="${i}" x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`});
@@ -962,7 +962,7 @@ function renderPD(){
   const rdB=readDays(book?[book]:comLog),days=series(map,start,end),tot=days.reduce((a,d)=>a+d.v,0),lidos=days.filter(d=>d.v>=0.5),best=days.reduce((a,d)=>d.v>a.v?d:a,{v:0}),est=days.filter(d=>d.e&&d.v>=0.5).length;
   $('pdTxt').textContent=book?`${book.titulo}: de ${fmtD(parseD(start))} a ${fmtD(parseD(end))}.`:`Todos os livros somados, de ${fmtD(parseD(start))} a ${fmtD(parseD(end))}.`;
   $('pdWrap').innerHTML=`<div class="pd"><div class="plot"><span class="eb">Páginas lidas por dia</span><div class="chart" id="pdC" style="margin-top:12px"></div>
-    <div class="key">${distrib?`<span><i></i>anotado</span><span><i class="e"></i>estimado: dias sem anotação, com a diferença dividida igualmente${est?` (${est} dia${est>1?'s':''} no período)`:''}</span>`:`<span><i></i>dia anotado</span><span><i class="dot2"></i>anotação depois de dias sem registro: as páginas desse intervalo ficam somadas nela</span><span>só entram dias com registro, a partir de ${trackStart()?fmtD(parseD(trackStart())):'—'}</span>`}</div>
+    <div class="key">${distrib?`<span><i></i>anotado</span><span><i class="e"></i>estimado: dias sem anotação, com a diferença dividida igualmente${est?` (${est} dia${est>1?'s':''} no período)`:''}</span>`:`<span><i></i>dia anotado</span><span>só entram dias com registro, a partir de ${trackStart()?fmtD(parseD(trackStart())):'—'}</span>`}</div>
 
     </div><div class="side4">
       <div><span class="eb">No período</span><b class="num">${rnd(tot).toLocaleString('pt-BR')}</b><small>páginas</small></div>
