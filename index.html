@@ -1201,6 +1201,8 @@ function drawCapa(){
 const isbnClean=v=>String(v||'').replace(/[^0-9Xx]/g,'').toUpperCase();
 function isbnOk(v){v=isbnClean(v);if(v.length===13){let t=0;for(let i=0;i<13;i++)t+=(+v[i])*(i%2?3:1);return t%10===0&&/^97[89]/.test(v)}if(v.length===10){let t=0;for(let i=0;i<10;i++)t+=(v[i]==='X'?10:+v[i])*(10-i);return t%11===0}return false}
 const tfetch=(u,ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
+function isbn10(v){v=isbnClean(v);if(v.length===10)return v;if(!/^978\d{10}$/.test(v))return null;const b=v.slice(3,12);let t=0;for(let i=0;i<9;i++)t+=(+b[i])*(10-i);const c=(11-t%11)%11;return b+(c===10?'X':c)}
+function imgOk(u){return new Promise(ok=>{const im=new Image(),t=setTimeout(()=>{im.src='';ok(false)},7000);im.referrerPolicy='no-referrer';im.onload=()=>{clearTimeout(t);ok(im.naturalWidth>=60&&im.naturalHeight>=80)};im.onerror=()=>{clearTimeout(t);ok(false)};im.src=u})}
 async function isbnLookup(isbn){
   const out={};const put=(k,v)=>{if(v!=null&&v!==''&&out[k]==null)out[k]=v};
   try{const r=await tfetch('https://brasilapi.com.br/api/isbn/v1/'+isbn);if(r.ok){const j=await r.json();
@@ -1208,10 +1210,13 @@ async function isbnLookup(isbn){
   if(!out.titulo||!out.paginas||!out.capa){try{const r=await tfetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);if(r.ok){const j=(await r.json())['ISBN:'+isbn];if(j){
     put('titulo',[j.title,j.subtitle].filter(Boolean).join(': '));put('autor',(j.authors||[]).map(a=>a.name).join(' e '));put('editora',(j.publishers||[])[0]&&j.publishers[0].name);
     const y=String(j.publish_date||'').match(/\d{4}/);put('ano',y&&+y[0]);put('paginas',j.number_of_pages);put('capa',j.cover&&(j.cover.large||j.cover.medium))}}}catch(e){}}
-  if(!out.titulo||!out.paginas){try{const r=await tfetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn);if(r.ok){const v=(((await r.json()).items||[])[0]||{}).volumeInfo;if(v){
+  if(!out.titulo||!out.paginas||!out.capa){try{const r=await tfetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn);if(r.ok){const v=(((await r.json()).items||[])[0]||{}).volumeInfo;if(v){
     put('titulo',[v.title,v.subtitle].filter(Boolean).join(': '));put('autor',(v.authors||[]).join(' e '));put('editora',v.publisher);const y=String(v.publishedDate||'').match(/\d{4}/);put('ano',y&&+y[0]);put('paginas',v.pageCount);
-    const im=v.imageLinks&&(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail);put('capa',im&&im.replace(/^http:/,'https:').replace('&edge=curl',''))}}}catch(e){}}
-  if(out.capa)out.capa=String(out.capa).replace(/^http:/,'https:');
+    const im=v.imageLinks&&(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail);put('capaG',im&&im.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=5','zoom=1'))}}}catch(e){}}
+  /* capas candidatas, da melhor para a pior; a primeira que carregar de verdade vence */
+  const i10=isbn10(isbn),cands=[out.capa,`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`,i10&&`https://images-na.ssl-images-amazon.com/images/P/${i10}.01.LZZZZZZZ.jpg`,out.capaG].filter(Boolean).map(u=>String(u).replace(/^http:/,'https:'));
+  out.capa=null;
+  for(const u of [...new Set(cands)]){if(await imgOk(u)){out.capa=u;break}}
   return out;
 }
 async function fillFromIsbn(raw){
