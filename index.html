@@ -245,6 +245,12 @@ select.uline{width:auto;padding-right:20px}
 .rp .sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .rp .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
 .rp .meta input{width:90px;text-align:center;font-size:20px}
+.rp .hbt{display:inline-flex;gap:4px;flex-shrink:0}
+.rp .hed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) auto;gap:10px;align-items:end;padding:10px 0}
+.rp .hed label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.rp .hed input{font-size:15px;min-height:40px}.rp .hed .hmsg{grid-column:1/-1;margin:0;color:var(--red)}
+.rp .hed .primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:520px){.rp .hed{grid-template-columns:1fr 1fr}.rp .hed .hbt{grid-column:1/-1}}
 .rp .mres{font-size:13px;color:var(--mute);margin:8px 0 0}
 .rp .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;border-top:2px solid var(--ink)}
 .rp .kp div{padding:12px 12px 4px 0}.rp .kp div+div{padding-left:12px;border-left:1px solid var(--line)}.rp .kp b{font-size:26px;display:block}.rp .kp small{font-size:12px;color:var(--mute)}
@@ -814,14 +820,16 @@ function renderReading(){
   $('reading').querySelectorAll('details[data-adj]').forEach(d=>d.addEventListener('toggle',()=>{d.open?openAdj.add(d.dataset.adj):openAdj.delete(d.dataset.adj)}));
 }
 /* ---------- Painel do livro em leitura: gráficos, meta e registros ---------- */
-let rpId=null,rpPer=30;
-function openRP(id){rpId=id;$('rpOv').classList.add('on');renderRP()}
+let rpId=null,rpPer=30,rpEdit=null;
+function openRP(id){rpId=id;rpEdit=null;$('rpOv').classList.add('on');renderRP()}
 function closeRP(){$('rpOv').classList.remove('on');rpId=null}
 function renderRP(){
   const b=S.books.find(x=>x.id===rpId);if(!b){closeRP();return}
   const p=pace(b),L=b.log||[],hj=today(),m=daily(b),ks=[...m.keys()].sort();
   const start=rpPer?addD(hj,-(rpPer-1)):(ks[0]||addD(hj,-6)),days=series(m,start,hj),tot=days.reduce((a,x)=>a+x.v,0),best=days.reduce((a,x)=>x.v>a.v?x:a,{v:0});
-  const hist=L.slice().reverse().map((l,i,arr)=>{const nx=arr[i+1],dif=nx?l.p-nx.p:null;return `<li><span>${fmtD(parseD(l.d))} · pág. ${l.p}${dif!=null?` <em>${dif>=0?'+':''}${dif}</em>`:''}</span><button type="button" data-rpdel="${esc(l.d)}">remover</button></li>`}).join('');
+  const hist=L.slice().reverse().map((l,i,arr)=>{const nx=arr[i+1],dif=nx?l.p-nx.p:null;
+    if(rpEdit===l.d)return `<li class="hed"><label>Dia<input type="date" data-ed="d" value="${esc(l.d)}" max="${hj}"></label><label>Página<input type="text" inputmode="numeric" data-ed="p" value="${l.p}"></label><span class="hbt"><button type="button" class="primary" data-rpsave="${esc(l.d)}">Salvar</button><button type="button" data-rpcancel>Cancelar</button></span><p class="lab hmsg" role="status"></p></li>`;
+    return `<li><span>${fmtD(parseD(l.d))} · pág. ${l.p}${dif!=null?` <em>${dif>=0?'+':''}${dif}</em>`:''}${l.p===0&&i===arr.length-1?' <em>(ponto de partida)</em>':''}</span><span class="hbt"><button type="button" data-rpedit2="${esc(l.d)}">editar</button><button type="button" data-rpdel="${esc(l.d)}">remover</button></span></li>`}).join('');
   let mres='Sem meta: a previsão usa o seu ritmo real.';
   if(b.ritmo&&p.falta!=null){const n=Math.ceil(p.falta/b.ritmo),d=new Date();d.setDate(d.getDate()+n);mres=`Lendo ${b.ritmo} páginas por dia, você termina em ${n} dia${n===1?'':'s'}, por volta de ${fmtD(d)}.`+(p.real?` Seu ritmo atual é ${nf.format(p.real)} pág./dia, ${p.real>=b.ritmo?'acima':'abaixo'} da meta.`:'')}
   $('rp').innerHTML=`<div class="rph">${cover(b)}<div><span class="eb">${esc(b.autor||'')}</span><h2 id="rpTit">${esc(b.titulo)}</h2><div class="lab">${p.tot?`Página ${p.at} de ${p.tot} · ${p.pct}%`:`Página ${p.at}`}</div></div><div class="row x"><button type="button" data-rpedit>Editar ficha</button><button type="button" data-rpclose aria-label="Fechar">Fechar</button></div></div>
@@ -841,10 +849,21 @@ $('rpOv').addEventListener('click',e=>{
   if(e.target.closest('[data-rpedit]')){closeRP();openForm(b);return}
   const pr=e.target.closest('[data-rpper]');if(pr){rpPer=+pr.dataset.rpper;renderRP();return}
   if(e.target.closest('[data-rpmeta0]')){delete b.ritmo;render();save();renderRP();return}
+  const ed=e.target.closest('[data-rpedit2]');if(ed){rpEdit=ed.dataset.rpedit2;renderRP();const i=$('rp').querySelector('[data-ed=p]');if(i){i.focus();i.select()}return}
+  if(e.target.closest('[data-rpcancel]')){rpEdit=null;renderRP();return}
+  const sv=e.target.closest('[data-rpsave]');
+  if(sv){const li=sv.closest('li'),nd=li.querySelector('[data-ed=d]').value,np=parseInt((li.querySelector('[data-ed=p]').value||'').replace(/\D/g,''),10),msg=li.querySelector('.hmsg'),tot=b.pagTotal||b.paginas;
+    if(!nd||nd>today()){msg.textContent='Escolha um dia até hoje.';return}
+    if(isNaN(np)||np<0){msg.textContent='Informe a página.';return}
+    if(tot&&np>tot){msg.textContent=`O livro tem ${tot} páginas.`;return}
+    const old=sv.dataset.rpsave,rest=(b.log||[]).filter(l=>l.d!==old&&l.d!==nd);
+    const L2=[...rest,{d:nd,p:np}].sort((a,c)=>a.d<c.d?-1:1);
+    for(let i=1;i<L2.length;i++)if(L2[i].p<L2[i-1].p){msg.textContent=`Fica fora de ordem: em ${fmtS(L2[i-1].d)} você estava na pág. ${L2[i-1].p} e em ${fmtS(L2[i].d)} na pág. ${L2[i].p}.`;return}
+    b.log=L2;rpEdit=null;syncAtual(b);render();save();renderRP();return}
   const d=e.target.closest('[data-rpdel]');if(d){b.log=(b.log||[]).filter(l=>l.d!==d.dataset.rpdel);syncAtual(b);render();save();renderRP()}
 });
 $('rpOv').addEventListener('change',e=>{if(!e.target.matches('[data-rpmeta]'))return;const b=S.books.find(x=>x.id===rpId);if(!b)return;const v=parseInt((e.target.value||'').replace(/\D/g,''),10);if(v>0)b.ritmo=v;else delete b.ritmo;render();save();renderRP()});
-$('rpOv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-rpmeta]')){e.preventDefault();e.target.blur()}});
+$('rpOv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-rpmeta]')){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.matches('[data-ed]')){e.preventDefault();e.target.closest('li').querySelector('[data-rpsave]').click()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rpOv').classList.contains('on'))closeRP()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-rp]');if(t){e.preventDefault();e.stopPropagation();openRP(t.dataset.rp)}},true);
 function ring(v,meta,isP){
