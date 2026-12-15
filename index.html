@@ -1532,7 +1532,12 @@ $('btnSair').addEventListener('click',async()=>{await sb.auth.signOut();location
   const {data:{session}}=await sb.auth.getSession();
   if(session)start(session.user);else{$('login').classList.add('on');render()}
 })();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  /* quando sai uma versão nova do site, o app recarrega sozinho uma vez */
+  let swReload=false;const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!swReload){swReload=true;location.reload()}});
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}));
+}
 }
 </script>
 </body>

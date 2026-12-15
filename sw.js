@@ -1,5 +1,5 @@
 // Service worker: deixa o site instalável e abre mesmo sem internet (com os últimos dados salvos no aparelho).
-const CACHE = 'estante-v15';
+const CACHE = 'estante-v16';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -15,6 +15,6 @@ self.addEventListener('fetch', e => {
   const cacheFirst = url.pathname.includes('/capas/') || url.pathname.includes('/icones/');
   e.respondWith(cacheFirst
     ? caches.match(e.request).then(r => r || fetch(e.request).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return res; }))
-    : fetch(e.request).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return res; }).catch(() => caches.match(e.request))
+    : fetch(e.request, { cache: 'no-cache' }).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return res; }).catch(() => caches.match(e.request))
   );
 });
