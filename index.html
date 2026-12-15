@@ -715,6 +715,11 @@ const fmtS=s=>{const d=parseD(s);return `${pad(d.getDate())}/${pad(d.getMonth()+
 const DSEM=['dom','seg','ter','qua','qui','sex','sáb'];
 const RED='#c8102e',REDBG='#fdecee',LINE='#ececec',MUTE='#6b6b6b',INK='#161616';
 function syncAtual(b){const L=b.log||[];if(L.length)b.pagAtual=L[L.length-1].p}
+/* primeira anotação que ficou fora das contas por falta de ponto de partida */
+function firstOff(b){const L=b.log||[];if(!L.length)return null;
+  if(L[0].p>0&&!L[0].s)return L[0];
+  if(L[0].p===0&&L.length>1&&!L[1].s&&L[1].p>0&&dayDiff(parseD(L[0].d),parseD(L[1].d))>1)return L[1];
+  return null}
 function logPage(b,d,p){
   const m=new Map((b.log||[]).map(l=>[l.d,l]));
   if(!m.size){
@@ -794,7 +799,7 @@ function renderReading(){
           </div>
           <p class="lab regmsg" role="status"></p>
         </div>
-        ${L.length&&L[0].p>0&&!L[0].s?`<p class="spk0">A primeira anotação (pág. ${L[0].p} em ${fmtS(L[0].d)}) ainda não entra nos gráficos, porque falta o ponto de partida. <button type="button" class="lnk" data-base="${esc(b.id)}">Comecei o livro nesse dia: contar ${L[0].p} páginas</button></p>`:''}
+        ${firstOff(b)?`<p class="spk0">A primeira anotação (pág. ${firstOff(b).p} em ${fmtS(firstOff(b).d)}) ainda não entra nos gráficos, porque falta o ponto de partida. <button type="button" class="lnk" data-base="${esc(b.id)}">Comecei o livro nesse dia: contar ${firstOff(b).p} páginas</button></p>`:''}
         <span class="lab" style="font-size:12px">${last?`Última anotação em ${fmtS(last.d)} · `:''}<button type="button" class="lnk" data-rp="${esc(b.id)}">Gráficos e meta</button></span>
         ${prev?`<p class="prev">${prev}</p>`:''}
         <div class="rdfoot">
@@ -1427,7 +1432,7 @@ $('reading').addEventListener('focusout',e=>{
   setTimeout(()=>{if(!$('reading').contains(document.activeElement)||!document.activeElement.matches('input[type=date]')){dirtyCard=false;render()}},0);
 });
 $('reading').addEventListener('click',e=>{
-  const bb=e.target.closest('[data-base]');if(bb){const b=S.books.find(x=>x.id===bb.dataset.base);if(b&&b.log&&b.log.length&&b.log[0].p>0){const d0=b.log[0].d;b.log.unshift({d:addD(d0,-1),p:0});b.inicio=b.inicio||d0;render();save()}return}
+  const bb=e.target.closest('[data-base]');if(bb){const b=S.books.find(x=>x.id===bb.dataset.base),f=b&&firstOff(b);if(f){const L=b.log,k=L.indexOf(f);b.log=[{d:addD(f.d,-1),p:0},...L.slice(k)];b.inicio=f.d;render();save()}return}
   const card=e.target.closest('[data-id]');if(!card)return;const b=S.books.find(x=>x.id===card.dataset.id);if(!b)return;
   const r=e.target.closest('[data-reg]');
   if(r){const V=card.querySelector('[data-k=regV]'),D=card.querySelector('[data-k=regD]'),msg=card.querySelector('.regmsg');
