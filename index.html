@@ -235,8 +235,10 @@ select.uline{width:auto;padding-right:20px}
 .rin .big{flex:1;min-width:0;min-height:44px;border:0;background:transparent;padding:0;font:600 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
 .rin .big:focus{outline:0}
 .rin .big::placeholder{color:#cdcdcd}
-.dchip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--wall);font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
-.dchip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer}
+.dchip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--wall);font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.dchip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer;color:transparent;font-size:16px}
+.dchip:hover{background:#ebe6e2}
+.spk0{font-size:12px;color:var(--mute);margin:14px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px}
 .dchip input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .go{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--red);border-color:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .12s}
 .go:hover{border-color:var(--red);transform:scale(1.05)}
@@ -779,7 +781,7 @@ function renderReading(){
           </div>
           <p class="lab regmsg" role="status"></p>
         </div>
-        <div class="spark" aria-hidden="true">${sp.map(x=>`<i style="height:${x.v<0.5?2:Math.max(3,Math.round(x.v/smx*34))}px;background-color:${x.v<0.5?LINE:heat(x.v,smx)}"></i>`).join('')}</div>
+        ${sp.some(x=>x.v>=0.5)?'':`<p class="spk0">${L.length<2?'O gráfico começa na sua próxima anotação: ele mostra as páginas lidas entre um registro e outro.':'Nenhuma página registrada nos últimos 14 dias.'}</p>`}<div class="spark${sp.some(x=>x.v>=0.5)?'':' hide'}" aria-hidden="true">${sp.map(x=>`<i style="height:${x.v<0.5?2:Math.max(3,Math.round(x.v/smx*34))}px;background-color:${x.v<0.5?LINE:heat(x.v,smx)}"></i>`).join('')}</div>
         <span class="lab" style="font-size:12px">Últimos 14 dias${last?` · última anotação em ${fmtS(last.d)}`:''}</span>
         ${prev?`<p class="prev">${prev}</p>`:''}
         <div class="rdfoot">
@@ -1341,7 +1343,7 @@ $('form').addEventListener('submit',e=>{
     d.fim=fi||null;if(ii)d.inicio=ii;if(fi&&!d.anoLeitura)d.anoLeitura=+fi.slice(0,4)}
   if(d.desejo&&!(editing&&editing.desejo))d.dataDesejo=today();
   if(d.resenha&&(!editing||editing.resenha!==d.resenha))d.dataResenha=today();
-  if(lendo&&!(editing&&editing.lendo)){d.inicio=d.inicio||today();d.pagAtual=d.pagAtual||0}
+  if(lendo&&!(editing&&editing.lendo)){d.inicio=d.inicio||today();d.pagAtual=d.pagAtual||0;if(!(editing&&(editing.log||[]).length)&&!d.pagAtual)d.log=[{d:addD(today(),-1),p:0}]}
   if(editing)Object.assign(editing,d);else S.books.push({id:'b'+Date.now().toString(36),...d});
   closeForm();render();save();
 });
@@ -1402,6 +1404,7 @@ $('pausados').addEventListener('click',e=>{const r=e.target.closest('[data-retom
   b.pausado=false;b.lendo=true;delete b.dataPausa;const y=addD(today(),-1),L=b.log||[];
   if(L.length&&L[L.length-1].d<y)b.log=[...L,{d:y,p:L[L.length-1].p}];else if(!L.length)b.log=[{d:y,p:b.pagAtual||0}];
   render();save()});
+$('reading').addEventListener('click',e=>{const c=e.target.closest('.dchip');if(!c)return;const i=c.querySelector('input[type=date]');if(i&&i.showPicker){e.preventDefault();try{i.showPicker()}catch(_){i.focus()}}});
 $('reading').addEventListener('input',e=>{if(e.target.matches('[data-k=regD]')){const l=e.target.closest('.dchip').querySelector('[data-dl]');l.textContent=dLabel(e.target.value||today())}});
 $('reading').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-k=regV],[data-k=regD]')){e.preventDefault();e.target.closest('[data-id]').querySelector('[data-reg]').click()}});
 $('calAno').addEventListener('change',()=>{calAno=+$('calAno').value;renderCal()});
