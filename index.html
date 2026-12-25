@@ -522,6 +522,7 @@ footer textarea{width:100%;min-height:110px;margin:8px 0;font-family:ui-monospac
 .capbtn:hover{border-color:var(--gold)}
 .scanbtn{gap:8px;margin-right:8px;background:var(--ink);color:#fff;border-color:var(--ink)}
 .scanbtn:hover{border-color:var(--red);background:var(--red)}
+.pagrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .isbnrow{display:flex;gap:8px;align-items:stretch}.isbnrow input{flex:1;min-width:0}.isbnrow button{white-space:nowrap}
 #isbnMsg{font-size:12px;min-height:16px}
 input.fill{background:#fff7e6;transition:background 1.2s}
@@ -582,9 +583,9 @@ input.fill{background:#fff7e6;transition:background 1.2s}
       <label class="full">Autor ou autora<input id="fAutor"></label>
       <label>Gênero<input id="fGenero" list="generos"></label>
       <label>Editora<input id="fEditora"></label>
-      <label>Ano da edição<input id="fAnoEd" type="number" step="1" inputmode="numeric"></label>
-      <label>Páginas<input id="fPag" type="number" min="1" step="1" inputmode="numeric"></label>
-      <label title="Para não contar posfácio, notas e apêndices">História termina na pág.<input id="fPagFim" type="number" min="1" step="1" inputmode="numeric" placeholder="igual ao total"></label>
+      <label class="full">Ano da edição<input id="fAnoEd" type="number" step="1" inputmode="numeric"></label>
+      <div class="full pagrow"><label>Páginas<input id="fPag" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label title="Página em que a história termina. Posfácio, notas e apêndices depois dela não contam.">Texto Canônico<input id="fPagFim" type="number" min="1" step="1" inputmode="numeric" placeholder="até a pág."></label></div>
       <label class="full">ISBN<span class="isbnrow"><input id="fIsbn" inputmode="numeric" placeholder="no verso, perto do código de barras"><button type="button" id="btnIsbn">Buscar dados</button></span><span class="lab" id="isbnMsg" role="status"></span></label>
     </div>
     <datalist id="generos"></datalist>
