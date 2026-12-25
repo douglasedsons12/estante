@@ -584,6 +584,7 @@ input.fill{background:#fff7e6;transition:background 1.2s}
       <label>Editora<input id="fEditora"></label>
       <label>Ano da edição<input id="fAnoEd" type="number" step="1" inputmode="numeric"></label>
       <label>Páginas<input id="fPag" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label title="Para não contar posfácio, notas e apêndices">História termina na pág.<input id="fPagFim" type="number" min="1" step="1" inputmode="numeric" placeholder="igual ao total"></label>
       <label class="full">ISBN<span class="isbnrow"><input id="fIsbn" inputmode="numeric" placeholder="no verso, perto do código de barras"><button type="button" id="btnIsbn">Buscar dados</button></span><span class="lab" id="isbnMsg" role="status"></span></label>
     </div>
     <datalist id="generos"></datalist>
@@ -763,8 +764,9 @@ const rnd=v=>Math.round(v);
 function niceMax(n){if(n<=5)return 5;const p=10**Math.floor(Math.log10(n));for(const m of[1,2,2.5,5,10])if(m*p>=n)return m*p}
 
 /* ---------- Leituras ---------- */
+const totP=b=>b.pagFim||b.pagTotal||b.paginas||0;
 function pace(b){
-  const tot=b.pagTotal||b.paginas||0,at=Math.min(b.pagAtual||0,tot||Infinity),hj=today();
+  const tot=totP(b),at=Math.min(b.pagAtual||0,tot||Infinity),hj=today();
   const m=daily(b),ks=[...m.keys()].sort();let real=null;
   if(ks.length){const st=ks[0]>addD(hj,-13)?ks[0]:addD(hj,-13),n=Math.max(1,dayDiff(parseD(st),parseD(hj))+1);let sum=0;for(let d=st;d<=hj;d=addD(d,1))sum+=(m.get(d)||{v:0}).v;real=sum/n||null}
   const rit=b.ritmo||real,falta=tot?Math.max(0,tot-at):null;
@@ -814,7 +816,7 @@ function renderReading(){
         </div>
       </div></article>`}).join(''):'<p class="lab">Nenhum livro em leitura agora. Escolha um abaixo.</p>';
   const pz=S.books.filter(b=>b.pausado&&!b.lido);
-  $('pausados').innerHTML=pz.length?`<span class="eb">Pausados</span>${pz.map(b=>{const t=b.pagTotal||b.paginas;return `<div class="pz" data-id="${esc(b.id)}"><button type="button" class="bk" data-open="${esc(b.id)}" style="width:auto" aria-label="Abrir ${esc(b.titulo)}">${cover(b)}</button><div><b>${esc(b.titulo)}</b><span class="lab">${b.pagAtual?`Página ${b.pagAtual}${t?` de ${t}`:''}`:'Sem páginas anotadas'}${b.dataPausa?` · pausado em ${fmtD(parseD(b.dataPausa))}`:''}</span></div><button type="button" data-retomar>Retomar</button></div>`}).join('')}`:'';
+  $('pausados').innerHTML=pz.length?`<span class="eb">Pausados</span>${pz.map(b=>{const t=totP(b);return `<div class="pz" data-id="${esc(b.id)}"><button type="button" class="bk" data-open="${esc(b.id)}" style="width:auto" aria-label="Abrir ${esc(b.titulo)}">${cover(b)}</button><div><b>${esc(b.titulo)}</b><span class="lab">${b.pagAtual?`Página ${b.pagAtual}${t?` de ${t}`:''}`:'Sem páginas anotadas'}${b.dataPausa?` · pausado em ${fmtD(parseD(b.dataPausa))}`:''}</span></div><button type="button" data-retomar>Retomar</button></div>`}).join('')}`:'';
   const opts=S.books.filter(b=>!b.lendo&&!b.lido&&!b.pausado&&!b.consulta&&b.tenho).sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
   $('selLer').innerHTML='<option value="">Escolher um livro da estante para começar…</option>'+opts.map(b=>`<option value="${esc(b.id)}">${esc(b.titulo)}${b.autor?' — '+esc(b.autor):''}</option>`).join('');
   $('reading').querySelectorAll('details[data-adj]').forEach(d=>d.addEventListener('toggle',()=>{d.open?openAdj.add(d.dataset.adj):openAdj.delete(d.dataset.adj)}));
@@ -927,7 +929,7 @@ function barChart(el,days){
   sv.addEventListener('pointerleave',()=>{el.querySelector('.tip').classList.remove('on');sv.querySelectorAll('[data-b]').forEach(b=>b.style.opacity='')});
 }
 function lineChart(el,b){
-  const Lg=(b.log||[]),tot=b.pagTotal||b.paginas||0;if(Lg.length<2){el.innerHTML='';return}
+  const Lg=(b.log||[]),tot=totP(b);if(Lg.length<2){el.innerHTML='';return}
   const W=Math.max(280,el.clientWidth||640),H=200,L=36,R=58,T=14,B=28,iw=W-L-R,ih=H-T-B;
   const d0=Lg[0].d,d1=b.lendo&&today()>Lg[Lg.length-1].d?today():Lg[Lg.length-1].d,span=Math.max(1,dayDiff(parseD(d0),parseD(d1)));
   const ym=Math.max(tot,...Lg.map(l=>l.p),1);
@@ -1064,7 +1066,7 @@ function readDays(books){const s=new Set();for(const[d,o]of dailyAll(books))if(o
 function pagesYear(y){
   let t=0;const pre=String(y);
   for(const b of S.books){
-    if(b.lido){if(b.anoLeitura===y)t+=b.pagTotal||b.paginas||0;continue}
+    if(b.lido){if(b.anoLeitura===y)t+=totP(b);continue}
     for(const[d,o]of daily(b))if(d.startsWith(pre))t+=o.v}
   return Math.round(t);
 }
@@ -1193,7 +1195,7 @@ function renderAnalise(){
   const meusGen={};S.books.filter(b=>b.tenho&&!b.lido).forEach(b=>{meusGen[b.genero]=(meusGen[b.genero]||0)+1});
   const dur=lidos.filter(b=>b.inicio&&b.fim).map(b=>dayDiff(parseD(b.inicio),parseD(b.fim))+1);
   if(dur.length)ins.push(`Você leva em média ${Math.round(dur.reduce((a,b)=>a+b,0)/dur.length)} dias para terminar um livro (${dur.length} com datas registradas).`);
-  const pags=lidos.filter(b=>b.pagTotal||b.paginas).map(b=>b.pagTotal||b.paginas);
+  const pags=lidos.filter(b=>totP(b)).map(totP);
   if(pags.length)ins.push(`${pags.reduce((a,b)=>a+b,0).toLocaleString('pt-BR')} páginas lidas nos ${pags.length} livros com número de páginas anotado.`);
   const lendo=S.books.filter(b=>b.lendo).map(pace).filter(p=>p.rit);
   if(lendo.length)ins.push(`Somando os livros em leitura, você está lendo cerca de ${Math.round(lendo.reduce((a,p)=>a+p.rit,0))} páginas por dia.`);
@@ -1265,7 +1267,7 @@ function openForm(b,preset){
   const x=b||Object.assign({titulo:'',autor:'',genero:'',editora:'',anoEdicao:null,paginas:null,isbn:'',tenho:true,lido:false,lendo:false,quero:false,confirmado:true,anoLeitura:null},preset||{});
   $('dTitle').textContent=b?b.titulo:(x.desejo?'Novo desejo':'Novo livro');
   $('fTitulo').value=x.titulo||'';$('fAutor').value=x.autor||'';$('fGenero').value=x.genero||'';$('fEditora').value=x.editora||'';
-  $('fAnoEd').value=x.anoEdicao??'';$('fPag').value=x.pagTotal||x.paginas||'';$('fIsbn').value=x.isbn||'';
+  $('fAnoEd').value=x.anoEdicao??'';$('fPag').value=x.pagTotal||x.paginas||'';$('fPagFim').value=x.pagFim||'';$('fIsbn').value=x.isbn||'';
   curNota=x.nota||0;drawStars();$('fResenha').value=x.resenha||'';$('revMsg').textContent='';$('fTenho').checked=!!x.tenho;$('fLendo').checked=!!x.lendo;$('fLido').checked=!!x.lido;$('fQuero').checked=!!x.quero;$('fCons').checked=!!x.consulta;$('fConf').checked=!!x.confirmado;$('fAnoLeit').value=x.anoLeitura??'';$('fIni').value=x.inicio||'';$('fFim').value=x.fim||'';$('fDesejo').checked=!!x.desejo;$('fPri').value=x.prioridade||'media';$('fObs').value=x.obs||'';
   $('btnDel').style.visibility=b?'visible':'hidden';$('btnDel').textContent='Excluir';$('btnDel').dataset.c='';
   $('isbnMsg').textContent='';$('fErr').textContent='';$('capMsg').textContent=assets?(b||x.desejo?'':'A foto da capa é obrigatória para livros novos.'):'Para enviar fotos de capa, entre com a sua conta (modo local não guarda fotos).';
@@ -1404,8 +1406,9 @@ $('form').addEventListener('submit',e=>{
   if(!t){$('fErr').textContent='Escreva pelo menos o título.';$('fTitulo').focus();return}
   const capa=pendingCapa!==undefined?pendingCapa:(editing?editing.capa:null);
   if(!editing&&!capa&&assets&&!$('fDesejo').checked){$('fErr').textContent='Adicione a foto da capa antes de salvar.';return}
-  const lido=$('fLido').checked,lendo=lido?false:$('fLendo').checked,pag=num($('fPag').value);
-  const d={titulo:t,autor:$('fAutor').value.trim(),genero:$('fGenero').value.trim(),editora:$('fEditora').value.trim(),anoEdicao:num($('fAnoEd').value),paginas:pag,pagTotal:pag,isbn:$('fIsbn').value.trim(),tenho:$('fTenho').checked,lido,lendo,quero:(lido||lendo||$('fCons').checked)?false:$('fQuero').checked,consulta:$('fCons').checked,confirmado:$('fConf').checked,anoLeitura:lido?num($('fAnoLeit').value):null,capa:capa||null,nota:lido?(curNota||null):null,resenha:lido?$('fResenha').value.trim():'',desejo:$('fDesejo').checked&&!$('fTenho').checked,prioridade:$('fPri').value,obs:$('fObs').value.trim()};
+  const lido=$('fLido').checked,lendo=lido?false:$('fLendo').checked,pag=num($('fPag').value),pagFim=num($('fPagFim').value);
+  if(pagFim!=null&&pag&&pagFim>pag){$('fErr').textContent='A página em que a história termina não pode passar do total de páginas.';return}
+  const d={titulo:t,autor:$('fAutor').value.trim(),genero:$('fGenero').value.trim(),editora:$('fEditora').value.trim(),anoEdicao:num($('fAnoEd').value),paginas:pag,pagTotal:pag,pagFim:pagFim&&pagFim>0&&pagFim!==pag?pagFim:null,isbn:$('fIsbn').value.trim(),tenho:$('fTenho').checked,lido,lendo,quero:(lido||lendo||$('fCons').checked)?false:$('fQuero').checked,consulta:$('fCons').checked,confirmado:$('fConf').checked,anoLeitura:lido?num($('fAnoLeit').value):null,capa:capa||null,nota:lido?(curNota||null):null,resenha:lido?$('fResenha').value.trim():'',desejo:$('fDesejo').checked&&!$('fTenho').checked,prioridade:$('fPri').value,obs:$('fObs').value.trim()};
   if(lido){const fi=$('fFim').value,ii=$('fIni').value,hj=today();
     if(fi&&(fi>hj||fi<'1950-01-01')){$('fErr').textContent='A data de conclusão precisa ser até hoje.';return}
     
@@ -1431,7 +1434,7 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open],.bk[data-id]');
   if(o&&!e.target.closest('input')){const id=o.dataset.open||o.dataset.id;const b=S.books.find(x=>x.id===id);if(b){openForm(b);return}}
   const f=e.target.closest('[data-fim]');
-  if(f){const b=S.books.find(x=>x.id===f.dataset.fim);if(b){b.lendo=false;b.pausado=false;b.lido=true;b.quero=false;b.fim=today();b.anoLeitura=thisYear;if(b.pagTotal)logPage(b,today(),b.pagTotal);render();save();openForm(b);$('revMsg').textContent='Terminou! Que nota você dá?';setTimeout(()=>{$('revWrap').scrollIntoView({block:'center'});$('fResenha').focus()},60)}}
+  if(f){const b=S.books.find(x=>x.id===f.dataset.fim);if(b){b.lendo=false;b.pausado=false;b.lido=true;b.quero=false;b.fim=today();b.anoLeitura=thisYear;if(totP(b)&&(b.pagAtual||0)<totP(b))logPage(b,today(),totP(b));render();save();openForm(b);$('revMsg').textContent='Terminou! Que nota você dá?';setTimeout(()=>{$('revWrap').scrollIntoView({block:'center'});$('fResenha').focus()},60)}}
 });
 $('reading').addEventListener('change',e=>{
   const i=e.target.closest('input[data-k]');if(!i||i.dataset.k==='regV'||i.dataset.k==='regD'||i.dataset.k==='hD'||i.dataset.k==='hP')return;
