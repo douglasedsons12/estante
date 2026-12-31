@@ -252,12 +252,24 @@ select.uline{width:auto;padding-right:20px}
 .rstage[data-bg=paper] .rtop2 button{background:rgba(0,0,0,.07);color:#161616}
 .rnav{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
 @media(max-width:699px){.rnav{display:none}}
+.rsty{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;color:#161616;border-radius:4cqw 4cqw 0 0;padding:5cqw 6cqw 6cqw;box-shadow:0 -2cqw 6cqw rgba(0,0,0,.25);transform:translateY(105%);transition:transform .3s ease}
+.rsty.on{transform:none}.rsty h4{margin:0 0 3cqw;font:600 3.2cqw/1 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6b6b6b}
+.rsty .sw{display:flex;gap:3cqw;flex-wrap:wrap;margin-bottom:5cqw}
+.rsty .sw button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;font-size:2.8cqw}
+.rsty .sw i{display:flex;width:11cqw;height:11cqw;border-radius:50%;overflow:hidden;box-shadow:0 0 0 .5cqw #e4e4e4}
+.rsty .sw i b{flex:1}.rsty .sw button[aria-pressed=true] i{box-shadow:0 0 0 .8cqw #161616}
+.rsty .ly{display:flex;gap:2cqw;flex-wrap:wrap}.rsty .ly button{min-height:9cqw;padding:0 4cqw;font-size:3.4cqw;border-radius:999px;border:.3cqw solid #ddd;background:#fff;color:#161616}
+.rsty .ly button[aria-pressed=true]{background:#161616;color:#fff;border-color:#161616}
+.rsty .ok{display:block;width:100%;margin-top:5cqw;min-height:10cqw;font-size:3.8cqw;border-radius:999px;background:#161616;color:#fff;border:0}
+.rfin .rlist2{columns:2;column-gap:5cqw;margin:2cqw 0 0;padding:0;list-style:none;font-size:3.3cqw;line-height:1.3}.rlist2 li{break-inside:avoid;display:flex;gap:1.6cqw;padding:.9cqw 0;border-bottom:.2cqw solid rgba(255,255,255,.2)}.rlist2 li span{opacity:.6;min-width:4.5cqw}
+.rbig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw;margin-top:3cqw}.rbig3 figure{margin:0}.rbig3 .rcv{width:100%;height:auto;aspect-ratio:2/3}.rbig3 figcaption{margin-top:2cqw;font:600 4cqw/1.1 "Cormorant Garamond",Georgia,serif}.rbig3 .num{display:block;font:700 7cqw/1 "Cormorant Garamond",Georgia,serif;opacity:.85;margin-bottom:1cqw}
 .rmsg{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;z-index:4;background:#161616;color:#fff;border-radius:2cqw;padding:3cqw 4cqw;font-size:3.6cqw;opacity:0;transition:opacity .3s;pointer-events:none}.rmsg.on{opacity:1}
 .rslide{position:absolute;inset:0;display:flex;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif}
-.b-paper{background:#fff;color:#161616}.b-red{background:#c8102e;color:#fff}.b-ink{background:#161616;color:#fff}
+.rstage{--ab:#c8102e;--af:#fff;--pb:#fff;--pf:#161616;--pa:#c8102e;--pm:#eadede;--kb:#161616;--kf:#fff;--ka:#ff4d5e}
+.b-paper{background:var(--pb);color:var(--pf)}.b-red{background:var(--ab);color:var(--af)}.b-ink{background:var(--kb);color:var(--kf)}
 .rc{display:flex;flex-direction:column;justify-content:center;gap:2.6cqw;width:100%;padding:17cqw 9cqw 13cqw;box-sizing:border-box}
 .rey{font-size:3.3cqw;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-.b-paper .rey,.b-paper .rnum{color:#c8102e}.b-ink .rey,.b-ink .rnum{color:#ff4d5e}
+.b-paper .rey,.b-paper .rnum{color:var(--pa)}.b-ink .rey,.b-ink .rnum{color:var(--ka)}
 .rhuge{font:700 40cqw/.85 "Cormorant Garamond",Georgia,serif;margin:2cqw 0}
 .rnum{display:block;font:700 34cqw/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em}
 .rlead{margin:0;font:500 8cqw/1.1 "Cormorant Garamond",Georgia,serif}
@@ -276,10 +288,10 @@ select.uline{width:auto;padding-right:20px}
 .rtop{align-items:center;text-align:center}.rtc{margin:2cqw 0 3cqw}
 .rbarsm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.4cqw;height:56cqw;margin-top:5cqw}
 .rbarsm div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1cqw;height:100%}
-.rbarsm i{display:block;width:100%;background:#eadede;border-radius:1cqw 1cqw .4cqw .4cqw}.rbarsm .on i{background:#c8102e}
-.rbarsm b{order:-1;font-size:3.4cqw;font-weight:600}.rbarsm span{font-size:2.7cqw;color:#6b6b6b}
+.rbarsm i{display:block;width:100%;background:var(--pm);border-radius:1cqw 1cqw .4cqw .4cqw}.rbarsm .on i{background:var(--pa)}
+.rbarsm b{order:-1;font-size:3.4cqw;font-weight:600}.rbarsm span{font-size:2.7cqw;opacity:.6}
 .rlist{list-style:none;padding:0;margin:4cqw 0 0;font-size:5cqw}.rlist li{display:flex;justify-content:space-between;gap:4cqw;border-bottom:.3cqw solid rgba(0,0,0,.12);padding:2.6cqw 0}
-.rext{display:flex;gap:5cqw;align-items:center;margin:2cqw 0}.rext h3{margin:1cqw 0;font:600 7.5cqw/1.05 "Cormorant Garamond",Georgia,serif}.rext b{color:#ff4d5e;font-size:4.6cqw}
+.rext{display:flex;gap:5cqw;align-items:center;margin:2cqw 0}.rext h3{margin:1cqw 0;font:600 7.5cqw/1.05 "Cormorant Garamond",Georgia,serif}.rext b{color:var(--ka);font-size:4.6cqw}
 .rmos{display:grid;gap:2cqw;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:3cqw}.rmos.m2{grid-template-columns:repeat(5,minmax(0,1fr))}.rmos.m3{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5cqw}
 .rmos .rcv{width:100%;height:auto;aspect-ratio:2/3}.rmos .rph b{font-size:2.4cqw}.rmos .rph span{display:none}
 .rfg{display:grid;grid-template-columns:1fr 1fr;gap:6cqw 4cqw;margin:3cqw 0 5cqw}.rfg b{display:block;font:700 15cqw/1 "Cormorant Garamond",Georgia,serif}.rfg span{font-size:3.3cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
@@ -287,8 +299,9 @@ select.uline{width:auto;padding-right:20px}
 .rpick{justify-content:flex-start;padding-top:18cqw}
 .rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3cqw;overflow:auto;max-height:104cqw;padding:2cqw 2cqw 2cqw 0;margin-top:2cqw}
 .rgb{all:unset;position:relative;cursor:pointer;border-radius:1.2cqw}.rgb .rcv{width:100%;height:auto;aspect-ratio:2/3}
-.rgb.on .rcv{outline:1cqw solid #c8102e;outline-offset:.6cqw}.rgb:not(.on) .rcv{opacity:.92}
-.rgb i{position:absolute;top:-2.4cqw;right:-2.4cqw;background:#c8102e;color:#fff;width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:4.4cqw}
+.rgb.on .rcv{outline:1cqw solid var(--pa);outline-offset:.6cqw}.rgb:not(.on) .rcv{opacity:.92}
+.rgb i{position:absolute;top:-2.4cqw;right:-2.4cqw;background:var(--pa);color:var(--pb);width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:4.4cqw}
+.rpick .rgo{background:var(--pa);border-color:var(--pa);color:var(--pb)}
 .rgo{margin-top:4cqw;min-height:12cqw;font-size:4.4cqw;border-radius:999px}.rgo:disabled{opacity:.45}
 .rlnk{all:unset;cursor:pointer;margin-top:3cqw;font-size:3.6cqw;text-decoration:underline;text-underline-offset:.8cqw;opacity:.9}
 .cap .rlnk{display:none}
@@ -300,7 +313,7 @@ select.uline{width:auto;padding-right:20px}
 .rt3>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw}
 .rt3 figure{margin:0;display:flex;flex-direction:column;gap:1.8cqw;min-width:0}
 .rt3c{position:relative;flex-shrink:0}.rt3c .rcv{width:17cqw;height:25.5cqw}
-.rt3c i{position:absolute;left:-1.6cqw;top:-1.6cqw;width:6cqw;height:6cqw;border-radius:50%;background:#fff;color:#c8102e;display:grid;place-items:center;font:700 3.4cqw/1 "Source Sans 3",sans-serif;font-style:normal}
+.rt3c i{position:absolute;left:-1.6cqw;top:-1.6cqw;width:6cqw;height:6cqw;border-radius:50%;background:var(--af);color:var(--ab);display:grid;place-items:center;font:700 3.4cqw/1 "Source Sans 3",sans-serif;font-style:normal}
 .rt3 figcaption{font:600 3.4cqw/1.12 "Cormorant Garamond",Georgia,serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .rt3 .rph b{font-size:2cqw}.rt3 .rph span{display:none}
 .rmosf{display:grid;gap:2cqw;margin-top:2cqw;align-content:start}.rmosf .rcv{width:100%;height:auto;aspect-ratio:2/3;box-shadow:0 1cqw 2.5cqw rgba(0,0,0,.3)}
@@ -635,7 +648,7 @@ input.fill{background:#fff7e6;transition:background 1.2s}
 </div>
 <div class="retro" id="retro" role="dialog" aria-modal="true" aria-label="Retrospectiva do ano">
   <button type="button" class="rnav" id="rPrev" aria-label="Tela anterior">‹</button>
-  <div class="rstage" id="rstage"><div class="rbars" id="rbars"></div><div class="rtop2"><button type="button" id="rShare">Compartilhar</button><button type="button" id="rClose" aria-label="Fechar">✕</button></div><div class="rslide" id="rslide"></div><div class="rmsg" id="rMsg" role="status"></div></div>
+  <div class="rstage" id="rstage"><div class="rbars" id="rbars"></div><div class="rtop2"><button type="button" id="rStyB">Cores</button><button type="button" id="rShare">Compartilhar</button><button type="button" id="rClose" aria-label="Fechar">✕</button></div><div class="rslide" id="rslide"></div><div class="rmsg" id="rMsg" role="status"></div><div class="rsty" id="rSty" aria-label="Cores e estilo"></div></div>
   <button type="button" class="rnav" id="rNext" aria-label="Próxima tela">›</button>
 </div>
 <div class="ov" id="rpOv" role="dialog" aria-modal="true" aria-labelledby="rpTit"><div class="dlg rp" id="rp"></div></div>
@@ -1329,6 +1342,18 @@ function retroStats(y){
 const DOWL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 let R=null;/* {y,st,slides,i,t0,el,paused,timer} */
 const RDUR=7000;
+const RTEMAS=[
+ {id:'vermelho',n:'Vermelho',v:{ab:'#c8102e',af:'#fff',pb:'#fff',pf:'#161616',pa:'#c8102e',pm:'#eadede',kb:'#161616',kf:'#fff',ka:'#ff4d5e'}},
+ {id:'creme',n:'Creme',v:{ab:'#7a1c1c',af:'#f6efe3',pb:'#f6efe3',pf:'#2b1d16',pa:'#7a1c1c',pm:'#e6d9c4',kb:'#2b1d16',kf:'#f6efe3',ka:'#e0a96d'}},
+ {id:'noite',n:'Noite',v:{ab:'#0f1b33',af:'#f1e3c2',pb:'#f1e3c2',pf:'#0f1b33',pa:'#9a6b14',pm:'#dfcfa8',kb:'#070d1a',kf:'#f1e3c2',ka:'#e0b84a'}},
+ {id:'verde',n:'Verde',v:{ab:'#1f3b2d',af:'#efe6d2',pb:'#efe6d2',pf:'#1f3b2d',pa:'#2f6b4a',pm:'#d8d0b9',kb:'#142219',kf:'#efe6d2',ka:'#9cc9a4'}},
+ {id:'rosa',n:'Rosa',v:{ab:'#e8a5b0',af:'#3a0d16',pb:'#fdf0f2',pf:'#3a0d16',pa:'#c2185b',pm:'#f3d3da',kb:'#3a0d16',kf:'#fdf0f2',ka:'#f4a6b8'}},
+ {id:'mono',n:'P&B',v:{ab:'#161616',af:'#fff',pb:'#fff',pf:'#161616',pa:'#161616',pm:'#e4e4e4',kb:'#2a2a2a',kf:'#fff',ka:'#fff'}}];
+const RLAYOUTS=[['capas','Capas'],['lista','Lista'],['top3','Só o top 3']];
+function retroEst(){const e=(S.metas.retroEst)||{};return {tema:RTEMAS.find(t=>t.id===e.tema)?e.tema:'vermelho',layout:RLAYOUTS.some(l=>l[0]===e.layout)?e.layout:'capas'}}
+function applyTema(){const t=RTEMAS.find(x=>x.id===retroEst().tema),st=$('rstage');for(const[k,v]of Object.entries(t.v))st.style.setProperty('--'+k,v)}
+function renderSty(){const e=retroEst();$('rSty').innerHTML=`<h4>Cores</h4><div class="sw">${RTEMAS.map(t=>`<button type="button" data-tema="${t.id}" aria-pressed="${t.id===e.tema}"><i><b style="background:${t.v.ab}"></b><b style="background:${t.v.pb}"></b><b style="background:${t.v.kb}"></b></i>${t.n}</button>`).join('')}</div><h4>Cartão final</h4><div class="ly">${RLAYOUTS.map(([k,n])=>`<button type="button" data-layout="${k}" aria-pressed="${k===e.layout}">${n}</button>`).join('')}</div><button type="button" class="ok" data-styok>Pronto</button>`}
+function setEst(k,v){S.metas.retroEst=Object.assign({},retroEst(),{[k]:v});save();applyTema();renderSty();if(R){const i=R.i;R.slides=retroSlides(R.st);showSlide(k==='layout'?R.slides.length-1:i);R.paused=true}}
 function retroTop(y){const t=((S.metas.retro||{})[y]||[]).filter(id=>S.books.some(b=>b.id===id));return t.length===3?t:null}
 function retroSlides(st){
   const y=st.y,s=[],top=R&&R.editing?null:retroTop(y),bk=id=>S.books.find(b=>b.id===id);
@@ -1350,18 +1375,18 @@ function retroSlides(st){
   }
   /* cartão final: números do ano + todas as capas, pensado para o story */
   const isPm=st.tipo==='paginas'&&st.metaP,mv=isPm?st.pages:st.n,mm=isPm?st.metaP:st.meta,ok=mm&&mv>=mm;
-  const t3f=top?top.map(bk):null;
+  const LY=retroEst().layout,t3f=top?top.map(bk):null;
   const cols=(()=>{const W=82,H=t3f?66:110,g=2;for(let c=3;c<=10;c++){const cw=(W-(c-1)*g)/c,rows=Math.ceil(st.n/c);if(rows*(cw*1.5+g)<=H)return c}return 10})();
   s.push({bg:'red',final:true,html:`<div class="rc rfin"><span class="rey ri">Minha estante · ${y}</span>
     <div class="rfg3 ri" style="--d:.2s"><div><b>${st.n}</b><span>${st.n===1?'livro':'livros'}</span></div><div><b>${nfr(st.pages)}</b><span>páginas</span></div>${mm?`<div><b>${isPm?Math.round(mv/mm*100)+'%':`${mv}/${mm}`}</b><span>${ok?'meta batida':'da meta'}</span></div>`:''}</div>
-    ${t3f?`<div class="rt3 ri" style="--d:.4s"><span class="rsm">Meu top 3</span><div>${t3f.map((b,k)=>`<figure><div class="rt3c">${rCover(b)}<i>${k+1}</i></div><figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div></div>`:''}
-    <div class="rmosf ri" style="--d:.6s;grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.L.map(b=>rCover(b)).join('')}</div>${st.n>=3?`<button type="button" class="rlnk ri" data-rtrocar style="--d:1s;align-self:center">${t3f?'trocar o top 3':'escolher o top 3'}</button>`:''}</div>`});
+    ${t3f&&LY==='top3'?`<div class="rbig3 ri" style="--d:.4s">${t3f.map((b,k)=>`<figure><span class="num">#${k+1}</span>${rCover(b)}<figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div>`:''}${t3f&&LY!=='top3'?`<div class="rt3 ri" style="--d:.4s"><span class="rsm">Meu top 3</span><div>${t3f.map((b,k)=>`<figure><div class="rt3c">${rCover(b)}<i>${k+1}</i></div><figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div></div>`:''}
+    ${LY==='capas'?`<div class="rmosf ri" style="--d:.6s;grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.L.map(b=>rCover(b)).join('')}</div>`:LY==='lista'?`<ol class="rlist2 ri" style="--d:.6s;font-size:${st.n>36?2.5:st.n>24?2.9:3.3}cqw">${st.L.map((b,k)=>`<li><span>${k+1}</span>${esc(b.titulo)}</li>`).join('')}</ol>`:`${st.n>3?`<p class="rtx ri" style="--d:.6s">e mais ${st.n-3} livros lidos em ${y}.</p>`:''}`}${st.n>=3?`<button type="button" class="rlnk ri" data-rtrocar style="--d:1s;align-self:center">${t3f?'trocar o top 3':'escolher o top 3'}</button>`:''}</div>`});
   return s;
 }
 function retroPickHtml(st){const sel=R&&R.sel||[],nSel=sel.filter(Boolean).length;return `<div class="rc rpick"><span class="rey">Seu top 3</span><h2 class="rh">Escolha os três livros do ano</h2><p class="rtx">${nSel&&nSel<3||R&&R.editing?'Toque num livro marcado para tirar, e em outro para pôr no lugar.':'Toque na ordem: primeiro o #1.'}</p><div class="rgrid">${st.L.map(b=>{const k=sel.indexOf(b.id);return `<button type="button" class="rgb${k>=0?' on':''}" data-rpick="${esc(b.id)}" aria-pressed="${k>=0}">${rCover(b)}${k>=0?`<i>${k+1}</i>`:''}</button>`}).join('')}</div><button type="button" class="pri rgo" data-rgo ${nSel===3?'':'disabled'}>${nSel===3?'Revelar meu top 3':`Faltam ${3-nSel}`}</button></div>`}
 function openRetro(y){
   const st=retroStats(y);R={y,st,i:0,sel:[],paused:false,elapsed:0,last:0};R.slides=retroSlides(st);
-  $('retro').classList.add('on');document.body.style.overflow='hidden';showSlide(0);
+  $('retro').classList.add('on');document.body.style.overflow='hidden';applyTema();$('rSty').classList.remove('on');showSlide(0);
 }
 function closeRetro(){if(!R)return;cancelAnimationFrame(R.raf);R=null;$('retro').classList.remove('on');document.body.style.overflow=''}
 function showSlide(i){
@@ -1396,6 +1421,9 @@ function alertRetro(t){const m=$('rMsg');m.textContent=t;m.classList.add('on');s
 $('retroBan').addEventListener('click',()=>openRetro(+$('retroBan').dataset.y));
 window.__retro={get R(){return R},show:i=>showSlide(i)};
 $('rClose').addEventListener('click',closeRetro);
+$('rStyB').addEventListener('click',e=>{e.stopPropagation();if(!R)return;renderSty();const on=$('rSty').classList.toggle('on');R.paused=on});
+$('rSty').addEventListener('pointerdown',e=>e.stopPropagation());$('rSty').addEventListener('pointerup',e=>e.stopPropagation());
+$('rSty').addEventListener('click',e=>{e.stopPropagation();const t=e.target.closest('[data-tema]');if(t){setEst('tema',t.dataset.tema);return}const l=e.target.closest('[data-layout]');if(l){setEst('layout',l.dataset.layout);return}if(e.target.closest('[data-styok]')){$('rSty').classList.remove('on');if(R)R.paused=false}});
 $('rShare').addEventListener('click',e=>{e.stopPropagation();shareSlide()});
 $('rslide').addEventListener('click',e=>{
   if(!R)return;
