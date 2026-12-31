@@ -1286,7 +1286,11 @@ function renderRetroBan(){const ys=retroYears(),el=$('retroBan');if(!ys.length){
 const rImg=u=>{if(!u)return null;if(!/^https:/.test(u)||u.includes('.supabase.co/'))return u;return 'https://images.weserv.nl/?w=500&url='+encodeURIComponent(u.replace(/^https:\/\//,''))};
 function rCover(b,cls='rcv'){const u=rImg(capaUrl(b));const c=COLORS[hash(b.id+b.titulo)%COLORS.length];
   const ph=`<span class="${cls} rph" style="background:${c}"><b>${esc(b.titulo)}</b><span>${esc((b.autor||'').split(' e ')[0])}</span></span>`;
-  return u?`<img class="${cls}" src="${esc(u)}" crossorigin="anonymous" alt="${esc(b.titulo)}" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(ph)}">`:ph}
+  if(!u)return ph;const orig=capaUrl(b),prox=u!==orig;
+  /* se o proxy falhar, mostra a capa original na tela (sem poder ir para a imagem exportada) */
+  return `<img class="${cls}" src="${esc(u)}" crossorigin="anonymous" alt="${esc(b.titulo)}" data-ph="${esc(ph)}" data-orig="${prox?esc(orig):''}" onerror="retroImgErr(this)">`}
+function retroImgErr(im){if(im.dataset.orig&&!im.dataset.tried){im.dataset.tried='1';im.dataset.taint='1';im.removeAttribute('crossorigin');im.src=im.dataset.orig;return}im.outerHTML=im.dataset.ph}
+window.retroImgErr=retroImgErr;
 const autor1=b=>(b.autor||'').split(/ e |,|;/)[0].trim();
 const nfr=n=>n.toLocaleString('pt-BR');
 function retroStats(y){
@@ -1358,6 +1362,7 @@ async function shareSlide(){
   try{
     if(!window.html2canvas)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
     const el=$('rslide');el.classList.add('cap');
+    el.querySelectorAll('img[data-taint]').forEach(im=>{im.outerHTML=im.dataset.ph});
     el.querySelectorAll('[data-count]').forEach(n=>n.textContent=nfr(+n.dataset.count));
     await Promise.all([...el.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
