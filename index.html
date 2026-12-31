@@ -293,6 +293,11 @@ select.uline{width:auto;padding-right:20px}
 .rlnk{all:unset;cursor:pointer;margin-top:3cqw;font-size:3.6cqw;text-decoration:underline;text-underline-offset:.8cqw;opacity:.9}
 .cap .rlnk{display:none}
 
+.rfin{justify-content:flex-start;padding:15cqw 9cqw 8cqw;gap:3cqw}
+.rfg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;padding:3cqw 0 4cqw;border-bottom:.3cqw solid rgba(255,255,255,.35)}
+.rfg3 div{min-width:0}.rfg3 b{display:block;font:700 11cqw/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}.rfg3 span{display:block;margin-top:1cqw;font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.rmosf{display:grid;gap:2cqw;margin-top:2cqw;align-content:start}.rmosf .rcv{width:100%;height:auto;aspect-ratio:2/3;box-shadow:0 1cqw 2.5cqw rgba(0,0,0,.3)}
+.rmosf .rph b{font-size:2.2cqw}.rmosf .rph span{display:none}
 .rtit{all:unset;cursor:pointer;font:inherit;color:inherit}.rtit span{color:var(--mute);font-size:.8em}.rtit:hover{color:var(--red)}
 .lnk{all:unset;cursor:pointer;color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .rp{max-width:760px}.rp .rph{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -1336,9 +1341,12 @@ function retroSlides(st){
     if(!top)s.push({bg:'paper',pick:true,html:retroPickHtml(st)});
     else{[[2,'#3'],[1,'#2'],[0,'#1']].forEach(([k,lab])=>{const b=bk(top[k]),r=(b.resenha||'').trim();s.push({bg:k===0?'red':'paper',html:`<div class="rc rtop"><span class="rey ri">Seu top 3 · ${lab}</span><div class="rtc ri" style="--d:.2s">${rCover(b,'rcv big')}</div><h2 class="rh ri" style="--d:.6s">${esc(b.titulo)}</h2><p class="rtx ri" style="--d:.8s">${esc(b.autor||'')}${b.nota?` · ${stars(b.nota)}`:''}</p>${r?`<p class="rq ri" style="--d:1.1s">“${esc(r.length>150?r.slice(0,147).replace(/\s+\S*$/,'')+'…':r)}”</p>`:''}${k===0?'<button type="button" class="rlnk ri" data-rtrocar style="--d:1.6s">trocar o top 3</button>':''}</div>`})})}
   }
-  s.push({bg:'ink',html:`<div class="rc"><span class="rey ri">Todos os ${st.n} de ${y}</span><div class="rmos ri m${st.n>20?'3':st.n>9?'2':'1'}" style="--d:.2s">${st.L.map(b=>rCover(b)).join('')}</div></div>`});
-  const t3=top?top.map(bk):st.L.slice().sort((a,b)=>(b.nota||0)-(a.nota||0)).slice(0,3);
-  s.push({bg:'red',final:true,html:`<div class="rc rfin"><span class="rey ri">Minha estante · ${y}</span><div class="rfg ri" style="--d:.2s"><div><b>${st.n}</b><span>livros</span></div><div><b>${nfr(st.pages)}</b><span>páginas</span></div>${st.meta?`<div><b>${batida?'✓':`${st.n}/${st.meta}`}</b><span>${batida?'meta batida':'da meta'}</span></div>`:''}${st.mediaN?`<div><b>${st.mediaN.toLocaleString('pt-BR',{maximumFractionDigits:1})}</b><span>nota média</span></div>`:''}</div>${t3.length?`<span class="rsm ri" style="--d:.6s">${top?'Meu top 3':'Destaques'}</span><div class="rrow r3 ri" style="--d:.8s">${t3.map(b=>`<figure>${rCover(b)}<figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div>`:''}${st.autores[0]&&st.autores[0][1].length>1?`<p class="rtx ri" style="--d:1.1s">Autor do ano: ${esc(st.autores[0][0])}</p>`:''}</div>`});
+  /* cartão final: números do ano + todas as capas, pensado para o story */
+  const isPm=st.tipo==='paginas'&&st.metaP,mv=isPm?st.pages:st.n,mm=isPm?st.metaP:st.meta,ok=mm&&mv>=mm;
+  const cols=(()=>{const W=82,H=110,g=2;for(let c=3;c<=10;c++){const cw=(W-(c-1)*g)/c,rows=Math.ceil(st.n/c);if(rows*(cw*1.5+g)<=H)return c}return 10})();
+  s.push({bg:'red',final:true,html:`<div class="rc rfin"><span class="rey ri">Minha estante · ${y}</span>
+    <div class="rfg3 ri" style="--d:.2s"><div><b>${st.n}</b><span>${st.n===1?'livro':'livros'}</span></div><div><b>${nfr(st.pages)}</b><span>páginas</span></div>${mm?`<div><b>${isPm?Math.round(mv/mm*100)+'%':`${mv}/${mm}`}</b><span>${ok?'meta batida':'da meta'}</span></div>`:''}</div>
+    <div class="rmosf ri" style="--d:.6s;grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.L.map(b=>rCover(b)).join('')}</div></div>`});
   return s;
 }
 function retroPickHtml(st){const sel=R&&R.sel||[];return `<div class="rc rpick"><span class="rey">Seu top 3</span><h2 class="rh">Escolha os três livros do ano</h2><p class="rtx">Toque na ordem: primeiro o #1.</p><div class="rgrid">${st.L.map(b=>{const k=sel.indexOf(b.id);return `<button type="button" class="rgb${k>=0?' on':''}" data-rpick="${esc(b.id)}" aria-pressed="${k>=0}">${rCover(b)}${k>=0?`<i>${k+1}</i>`:''}</button>`}).join('')}</div><button type="button" class="pri rgo" data-rgo ${sel.length===3?'':'disabled'}>${sel.length===3?'Revelar meu top 3':`Faltam ${3-sel.length}`}</button></div>`}
