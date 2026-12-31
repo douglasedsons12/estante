@@ -242,8 +242,10 @@ select.uline{width:auto;padding-right:20px}
 .retroBan:hover{background:#a50d26}.retroBan b{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif}.retroBan span{font-size:14px;opacity:.9}.retroBan em{font-style:normal;font-size:22px}
 .retro{position:fixed;inset:0;z-index:80;background:#0d0d0d;display:none;align-items:center;justify-content:center;gap:28px;touch-action:manipulation}
 .retro.on{display:flex}
-.rstage{position:relative;height:min(100dvh,177.78vw);aspect-ratio:9/16;container-type:size;overflow:hidden;user-select:none;-webkit-user-select:none;background:#fff}
-@media(min-width:700px){.rstage{height:min(94dvh,177.78vw);border-radius:14px}}
+.rcol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.rout{display:flex;gap:10px}.rout button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:14px}.rout button:hover{border-color:#fff}
+.rstage{position:relative;height:min(calc(100dvh - 62px),177.78vw);aspect-ratio:9/16;container-type:size;overflow:hidden;user-select:none;-webkit-user-select:none;background:#fff}
+@media(min-width:700px){.rstage{height:min(calc(94dvh - 62px),177.78vw);border-radius:14px}}
 .rbars{position:absolute;top:2.6cqw;left:3cqw;right:3cqw;display:flex;gap:1cqw;z-index:3;pointer-events:none}
 .rbars i{flex:1;height:.7cqw;background:rgba(255,255,255,.38);border-radius:1cqw;overflow:hidden}.rbars b{display:block;height:100%;background:#fff}
 .rstage[data-light] .rbars i{background:rgba(0,0,0,.14)}.rstage[data-light] .rbars b{background:#161616}
@@ -649,7 +651,8 @@ input.fill{background:#fff7e6;transition:background 1.2s}
 </div>
 <div class="retro" id="retro" role="dialog" aria-modal="true" aria-label="Retrospectiva do ano">
   <button type="button" class="rnav" id="rPrev" aria-label="Tela anterior">‹</button>
-  <div class="rstage" id="rstage"><div class="rbars" id="rbars"></div><div class="rtop2"><button type="button" id="rStyB">Cores</button><button type="button" id="rShare">Compartilhar</button><button type="button" id="rClose" aria-label="Fechar">✕</button></div><div class="rslide" id="rslide"></div><div class="rmsg" id="rMsg" role="status"></div><div class="rsty" id="rSty" aria-label="Cores e estilo"></div></div>
+  <div class="rcol"><div class="rstage" id="rstage"><div class="rbars" id="rbars"></div><div class="rtop2"><button type="button" id="rShare">Compartilhar</button></div><div class="rslide" id="rslide"></div><div class="rmsg" id="rMsg" role="status"></div><div class="rsty" id="rSty" aria-label="Cores e estilo"></div></div>
+  <div class="rout"><button type="button" id="rStyB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a3 3 0 0 1 0-6h2"/></svg>Cores e estilo</button><button type="button" id="rClose">Fechar</button></div></div>
   <button type="button" class="rnav" id="rNext" aria-label="Próxima tela">›</button>
 </div>
 <div class="ov" id="rpOv" role="dialog" aria-modal="true" aria-labelledby="rpTit"><div class="dlg rp" id="rp"></div></div>
