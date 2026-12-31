@@ -238,6 +238,61 @@ select.uline{width:auto;padding-right:20px}
 .dchip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--wall);font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
 .dchip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer;color:transparent;font-size:16px}
 .dchip:hover{background:#ebe6e2}
+.retroBan{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;padding:16px 22px;min-height:64px;border:0;border-radius:12px;background:#c8102e;color:#fff;text-align:left}
+.retroBan:hover{background:#a50d26}.retroBan b{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif}.retroBan span{font-size:14px;opacity:.9}.retroBan em{font-style:normal;font-size:22px}
+.retro{position:fixed;inset:0;z-index:80;background:#0d0d0d;display:none;align-items:center;justify-content:center;gap:28px;touch-action:manipulation}
+.retro.on{display:flex}
+.rstage{position:relative;height:min(100dvh,177.78vw);aspect-ratio:9/16;container-type:size;overflow:hidden;user-select:none;-webkit-user-select:none;background:#fff}
+@media(min-width:700px){.rstage{height:min(94dvh,177.78vw);border-radius:14px}}
+.rbars{position:absolute;top:2.6cqw;left:3cqw;right:3cqw;display:flex;gap:1cqw;z-index:3;pointer-events:none}
+.rbars i{flex:1;height:.7cqw;background:rgba(255,255,255,.38);border-radius:1cqw;overflow:hidden}.rbars b{display:block;height:100%;background:#fff}
+.rstage[data-bg=paper] .rbars i{background:rgba(0,0,0,.14)}.rstage[data-bg=paper] .rbars b{background:#161616}
+.rtop2{position:absolute;top:5.5cqw;right:3cqw;z-index:3;display:flex;gap:2cqw}
+.rtop2 button{min-height:0;height:8.5cqw;padding:0 3.6cqw;font-size:3.4cqw;border:0;border-radius:999px;background:rgba(0,0,0,.28);color:#fff}
+.rstage[data-bg=paper] .rtop2 button{background:rgba(0,0,0,.07);color:#161616}
+.rnav{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
+@media(max-width:699px){.rnav{display:none}}
+.rmsg{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;z-index:4;background:#161616;color:#fff;border-radius:2cqw;padding:3cqw 4cqw;font-size:3.6cqw;opacity:0;transition:opacity .3s;pointer-events:none}.rmsg.on{opacity:1}
+.rslide{position:absolute;inset:0;display:flex;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif}
+.b-paper{background:#fff;color:#161616}.b-red{background:#c8102e;color:#fff}.b-ink{background:#161616;color:#fff}
+.rc{display:flex;flex-direction:column;justify-content:center;gap:2.6cqw;width:100%;padding:17cqw 9cqw 13cqw;box-sizing:border-box}
+.rey{font-size:3.3cqw;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.b-paper .rey,.b-paper .rnum{color:#c8102e}.b-ink .rey,.b-ink .rnum{color:#ff4d5e}
+.rhuge{font:700 40cqw/.85 "Cormorant Garamond",Georgia,serif;margin:2cqw 0}
+.rnum{display:block;font:700 34cqw/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em}
+.rlead{margin:0;font:500 8cqw/1.1 "Cormorant Garamond",Georgia,serif}
+.rh{margin:0;font:600 11cqw/1 "Cormorant Garamond",Georgia,serif}.rh.rbig{font-size:14cqw}
+.rtx{margin:0;font-size:4.7cqw;line-height:1.4}.rsm{margin:0;font-size:3.4cqw;opacity:.75;line-height:1.35}
+.rq{margin:1cqw 0 0;font:italic 500 6.2cqw/1.25 "Cormorant Garamond",Georgia,serif}
+.ri{opacity:0;transform:translateY(3cqw);animation:rin .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rin{to{opacity:1;transform:none}}
+.cap .ri{animation:none!important;opacity:1!important;transform:none!important}
+.rcv{display:block;width:22cqw;height:33cqw;object-fit:cover;border-radius:1.2cqw;box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.28);flex-shrink:0}
+.rcv.big{width:46cqw;height:69cqw}
+.rph{display:flex;flex-direction:column;justify-content:space-between;padding:2.4cqw;box-sizing:border-box;color:#fff;overflow:hidden}
+.rph b{font:600 3.6cqw/1.1 "Cormorant Garamond",Georgia,serif}.rph span{font-size:2.4cqw;opacity:.85}
+.big.rph b{font-size:7cqw}.big.rph span{font-size:4cqw}
+.rrow{display:flex;gap:3cqw;flex-wrap:wrap;margin-top:2cqw}
+.rtop{align-items:center;text-align:center}.rtc{margin:2cqw 0 3cqw}
+.rbarsm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.4cqw;height:56cqw;margin-top:5cqw}
+.rbarsm div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1cqw;height:100%}
+.rbarsm i{display:block;width:100%;background:#eadede;border-radius:1cqw 1cqw .4cqw .4cqw}.rbarsm .on i{background:#c8102e}
+.rbarsm b{order:-1;font-size:3.4cqw;font-weight:600}.rbarsm span{font-size:2.7cqw;color:#6b6b6b}
+.rlist{list-style:none;padding:0;margin:4cqw 0 0;font-size:5cqw}.rlist li{display:flex;justify-content:space-between;gap:4cqw;border-bottom:.3cqw solid rgba(0,0,0,.12);padding:2.6cqw 0}
+.rext{display:flex;gap:5cqw;align-items:center;margin:2cqw 0}.rext h3{margin:1cqw 0;font:600 7.5cqw/1.05 "Cormorant Garamond",Georgia,serif}.rext b{color:#ff4d5e;font-size:4.6cqw}
+.rmos{display:grid;gap:2cqw;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:3cqw}.rmos.m2{grid-template-columns:repeat(5,minmax(0,1fr))}.rmos.m3{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5cqw}
+.rmos .rcv{width:100%;height:auto;aspect-ratio:2/3}.rmos .rph b{font-size:2.4cqw}.rmos .rph span{display:none}
+.rfg{display:grid;grid-template-columns:1fr 1fr;gap:6cqw 4cqw;margin:3cqw 0 5cqw}.rfg b{display:block;font:700 15cqw/1 "Cormorant Garamond",Georgia,serif}.rfg span{font-size:3.3cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.r3 figure{margin:0;width:24cqw}.r3 figcaption{font-size:3.1cqw;margin-top:1.6cqw;line-height:1.2}
+.rpick{justify-content:flex-start;padding-top:18cqw}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3cqw;overflow:auto;max-height:104cqw;padding:2cqw 2cqw 2cqw 0;margin-top:2cqw}
+.rgb{all:unset;position:relative;cursor:pointer;border-radius:1.2cqw}.rgb .rcv{width:100%;height:auto;aspect-ratio:2/3}
+.rgb.on .rcv{outline:1cqw solid #c8102e;outline-offset:.6cqw}.rgb:not(.on) .rcv{opacity:.92}
+.rgb i{position:absolute;top:-2.4cqw;right:-2.4cqw;background:#c8102e;color:#fff;width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:4.4cqw}
+.rgo{margin-top:4cqw;min-height:12cqw;font-size:4.4cqw;border-radius:999px}.rgo:disabled{opacity:.45}
+.rlnk{all:unset;cursor:pointer;margin-top:3cqw;font-size:3.6cqw;text-decoration:underline;text-underline-offset:.8cqw;opacity:.9}
+.cap .rlnk{display:none}
+
 .rtit{all:unset;cursor:pointer;font:inherit;color:inherit}.rtit span{color:var(--mute);font-size:.8em}.rtit:hover{color:var(--red)}
 .lnk{all:unset;cursor:pointer;color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .rp{max-width:760px}.rp .rph{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -442,6 +497,7 @@ select.uline{width:auto;padding-right:20px}
 </section>
 
 <section id="vLeituras" class="wrap hide">
+  <button type="button" class="retroBan hide" id="retroBan"><span><b>Retrospectiva <span id="retroBanY"></span></b><br><span>O seu ano em livros, em stories</span></span><em aria-hidden="true">→</em></button>
   <div class="hero">
     <div class="goal">
       <div class="ring" id="gRing"></div>
@@ -564,6 +620,11 @@ input.fill{background:#fff7e6;transition:background 1.2s}
   <p id="scMsg">Aponte para o código de barras da contracapa</p>
   <div class="scbar"><span id="scCount"></span><button type="button" id="scClose">Fechar</button></div>
   <ul class="sclist" id="scList"></ul>
+</div>
+<div class="retro" id="retro" role="dialog" aria-modal="true" aria-label="Retrospectiva do ano">
+  <button type="button" class="rnav" id="rPrev" aria-label="Tela anterior">‹</button>
+  <div class="rstage" id="rstage"><div class="rbars" id="rbars"></div><div class="rtop2"><button type="button" id="rShare">Compartilhar</button><button type="button" id="rClose" aria-label="Fechar">✕</button></div><div class="rslide" id="rslide"></div><div class="rmsg" id="rMsg" role="status"></div></div>
+  <button type="button" class="rnav" id="rNext" aria-label="Próxima tela">›</button>
 </div>
 <div class="ov" id="rpOv" role="dialog" aria-modal="true" aria-labelledby="rpTit"><div class="dlg rp" id="rp"></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
@@ -1213,8 +1274,123 @@ function render(){
   $('sub').textContent=`${meus.length} livros na estante · ${lidos} lidos${lendo?` · ${lendo} em leitura`:''}`;
   $('foot').textContent=`${S.books.length} livros cadastrados no total.`;
   $('generos').innerHTML=[...new Set(S.books.map(b=>b.genero).filter(Boolean))].sort().map(g=>`<option value="${esc(g)}">`).join('');
-  renderAcervo();renderGoals();renderReading();renderPD();renderPats();renderCal();renderQuick();renderComp();renderLidos();renderRevs();renderWish();renderAnalise();
+  renderAcervo();renderRetroBan();renderGoals();renderReading();renderPD();renderPats();renderCal();renderQuick();renderComp();renderLidos();renderRevs();renderWish();renderAnalise();
 }
+
+/* ---------- Retrospectiva do ano (stories) ---------- */
+const MESESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const RET_ESPECIAL=2026; /* 2026 fica disponível desde já; os próximos, no 1º dia útil de janeiro seguinte */
+function firstBiz(y){const d=new Date(y,0,2);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d}
+function retroYears(){const hj=new Date(),out=[];for(let y=RET_ESPECIAL;y<=thisYear;y++){if(!S.books.some(b=>b.lido&&b.anoLeitura===y))continue;if(y===RET_ESPECIAL||hj>=firstBiz(y+1))out.push(y)}return out.sort((a,b)=>b-a)}
+function renderRetroBan(){const ys=retroYears(),el=$('retroBan');if(!ys.length){el.classList.add('hide');return}el.classList.remove('hide');el.dataset.y=ys[0];$('retroBanY').textContent=ys[0]}
+const rImg=u=>{if(!u)return null;if(!/^https:/.test(u)||u.includes('.supabase.co/'))return u;return 'https://images.weserv.nl/?w=500&url='+encodeURIComponent(u.replace(/^https:\/\//,''))};
+function rCover(b,cls='rcv'){const u=rImg(capaUrl(b));const c=COLORS[hash(b.id+b.titulo)%COLORS.length];
+  const ph=`<span class="${cls} rph" style="background:${c}"><b>${esc(b.titulo)}</b><span>${esc((b.autor||'').split(' e ')[0])}</span></span>`;
+  return u?`<img class="${cls}" src="${esc(u)}" crossorigin="anonymous" alt="${esc(b.titulo)}" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(ph)}">`:ph}
+const autor1=b=>(b.autor||'').split(/ e |,|;/)[0].trim();
+const nfr=n=>n.toLocaleString('pt-BR');
+function retroStats(y){
+  const L=S.books.filter(b=>b.lido&&b.anoLeitura===y).sort((a,b)=>(a.fim||'').localeCompare(b.fim||''));
+  const comPag=L.filter(b=>totP(b)),pagLivros=comPag.reduce((a,b)=>a+totP(b),0),pages=pagesYear(y);
+  const meses=Array(12).fill(0).map(()=>[]);L.forEach(b=>{if(b.fim&&b.fim.startsWith(String(y)))meses[+b.fim.slice(5,7)-1].push(b)});
+  const ca=new Map();L.forEach(b=>{const a=autor1(b);if(a)ca.set(a,(ca.get(a)||[]).concat(b))});
+  const autores=[...ca.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+  const cg=new Map();L.forEach(b=>{const g=(b.genero||'').trim();if(g)cg.set(g,(cg.get(g)||0)+1)});
+  const generos=[...cg.entries()].sort((a,b)=>b[1]-a[1]);
+  const byP=comPag.slice().sort((a,b)=>totP(b)-totP(a));
+  const notas=L.filter(b=>b.nota),media=notas.length?notas.reduce((a,b)=>a+b.nota,0)/notas.length:null,maxN=notas.length?Math.max(...notas.map(b=>b.nota)):null;
+  const meta=(S.metas.anual||{})[y]||0,tipo=((S.metas.tipo||{})[y]==='paginas')?'paginas':'livros',metaP=((S.metas.paginas||{})[y])||0;
+  const prev=S.books.filter(b=>b.lido&&b.anoLeitura===y-1).length;
+  /* estatísticas de tempo: só quando as anotações cobrem o ano desde o começo */
+  const ts=trackStart(),tempo=!!ts&&ts<=`${y}-01-15`;let T=null;
+  if(tempo){const rd=[...readDays(S.books)].filter(d=>d.startsWith(String(y))).sort();let best=0,cur=0,prevD=null;
+    for(const d of rd){cur=prevD&&dayDiff(parseD(prevD),parseD(d))===1?cur+1:1;best=Math.max(best,cur);prevD=d}
+    const all=dailyAll(S.books),dw=Array(7).fill(0);let top={d:null,v:0};
+    for(const[d,o]of all){if(!d.startsWith(String(y))||o.g>1)continue;dw[parseD(d).getDay()]+=o.v;if(o.v>top.v)top={d,v:o.v}}
+    T={dias:rd.length,seq:best,dow:dw.indexOf(Math.max(...dw)),top}}
+  return {y,L,n:L.length,pages,pagLivros,media:comPag.length?Math.round(pagLivros/comPag.length):0,meses,autores,generos,byP,notas,mediaN:media,maxN,meta,tipo,metaP,prev,T};
+}
+const DOWL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+let R=null;/* {y,st,slides,i,t0,el,paused,timer} */
+const RDUR=7000;
+function retroTop(y){const t=((S.metas.retro||{})[y]||[]).filter(id=>S.books.some(b=>b.id===id));return t.length===3?t:null}
+function retroSlides(st){
+  const y=st.y,s=[],top=retroTop(y),bk=id=>S.books.find(b=>b.id===id);
+  const stars=n=>n?'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n)):'';
+  s.push({bg:'red',html:`<div class="rc"><span class="rey ri">Minha estante</span><h1 class="rhuge ri" style="--d:.2s">${y}</h1><p class="rlead ri" style="--d:.6s">O seu ano em livros.</p><p class="rsm ri" style="--d:1s">Toque para avançar</p></div>`});
+  const batida=st.meta&&st.n>=st.meta,metaTx=st.tipo==='paginas'?(st.metaP?(st.pages>=st.metaP?`Meta de ${nfr(st.metaP)} páginas: batida.`:`Meta de ${nfr(st.metaP)} páginas.`):''):(st.meta?(batida?`Meta de ${st.meta}: batida, com ${st.n-st.meta} a mais.`:`Meta de ${st.meta}: faltaram ${st.meta-st.n}.`):'');
+  s.push({bg:'paper',html:`<div class="rc"><span class="rey ri">Livros lidos</span><b class="rnum ri" data-count="${st.n}" style="--d:.2s">${st.n}</b><p class="rlead ri" style="--d:.7s">${st.n===1?'livro terminado':'livros terminados'} em ${y}.</p>${metaTx?`<p class="rtx ri" style="--d:1.1s">${metaTx}</p>`:''}${st.prev?`<p class="rtx ri" style="--d:1.5s">Em ${y-1} foram ${st.prev}. ${st.n>st.prev?`Um salto de ${Math.round((st.n/st.prev-1)*100)}%.`:st.n===st.prev?'O mesmo número.':''}</p>`:''}</div>`});
+  if(st.pages){const cm=st.pages*0.005;s.push({bg:'ink',html:`<div class="rc"><span class="rey ri">Páginas lidas</span><b class="rnum ri" data-count="${st.pages}" style="--d:.2s">${nfr(st.pages)}</b><p class="rlead ri" style="--d:.7s">páginas viradas em ${y}.</p>${st.media?`<p class="rtx ri" style="--d:1.1s">Uma média de ${nfr(st.media)} páginas por livro.</p>`:''}<p class="rtx ri" style="--d:1.5s">Empilhadas, as folhas dariam ${cm>=100?`${nfr(Math.round(cm/10)/10)} metro${cm>=200?'s':''}`:`uns ${Math.round(cm)} centímetros`} de altura.</p></div>`})}
+  const mx=Math.max(1,...st.meses.map(m=>m.length)),bi=st.meses.findIndex(m=>m.length===mx);
+  if(st.L.some(b=>b.fim))s.push({bg:'paper',html:`<div class="rc"><span class="rey ri">Mês a mês</span><h2 class="rh ri" style="--d:.2s">${MESESL[bi][0].toUpperCase()+MESESL[bi].slice(1)} foi o seu mês</h2><p class="rtx ri" style="--d:.5s">${mx} ${mx===1?'livro terminado':'livros terminados'}.</p><div class="rbarsm ri" style="--d:.8s">${st.meses.map((m,i)=>`<div class="${i===bi?'on':''}"><i style="height:${m.length?Math.max(6,m.length/mx*100):2}%"></i><b>${m.length||''}</b><span>${MESES[i]}</span></div>`).join('')}</div></div>`});
+  if(st.autores.length){const [a,bs]=st.autores[0];s.push({bg:'red',html:bs.length>1?`<div class="rc"><span class="rey ri">Autor do ano</span><h2 class="rh rbig ri" style="--d:.2s">${esc(a)}</h2><p class="rlead ri" style="--d:.6s">${bs.length} livros lidos.</p><div class="rrow ri" style="--d:1s">${bs.slice(0,4).map(b=>rCover(b)).join('')}</div>${st.autores.length>1?`<p class="rtx ri" style="--d:1.4s">Ao todo, ${st.autores.length} autores diferentes.</p>`:''}</div>`:`<div class="rc"><span class="rey ri">Autores</span><b class="rnum ri" data-count="${st.autores.length}" style="--d:.2s">${st.autores.length}</b><p class="rlead ri" style="--d:.7s">autores diferentes, um livro de cada.</p><p class="rtx ri" style="--d:1.1s">${st.autores.slice(0,6).map(x=>esc(x[0])).join(' · ')}${st.autores.length>6?' …':''}</p></div>`})}
+  if(st.generos.length){const g=st.generos.slice(0,3);s.push({bg:'paper',html:`<div class="rc"><span class="rey ri">Gêneros</span><h2 class="rh ri" style="--d:.2s">${esc(g[0][0])}</h2><p class="rtx ri" style="--d:.5s">foi o que mais apareceu na sua estante.</p><ol class="rlist ri" style="--d:.9s">${g.map(([k,v])=>`<li><span>${esc(k)}</span><b>${v}</b></li>`).join('')}</ol></div>`})}
+  if(st.byP.length>1){const l=st.byP[0],c=st.byP[st.byP.length-1];s.push({bg:'ink',html:`<div class="rc"><span class="rey ri">Extremos</span><div class="rext ri" style="--d:.2s">${rCover(l)}<div><span class="rsm">O mais longo</span><h3>${esc(l.titulo)}</h3><b>${nfr(totP(l))} páginas</b></div></div><div class="rext ri" style="--d:.8s">${rCover(c)}<div><span class="rsm">O mais curto</span><h3>${esc(c.titulo)}</h3><b>${nfr(totP(c))} páginas</b></div></div></div>`})}
+  if(st.notas.length){const best=st.notas.filter(b=>b.nota===st.maxN);s.push({bg:'paper',html:`<div class="rc"><span class="rey ri">Suas notas</span><b class="rnum ri" style="--d:.2s">${st.mediaN.toLocaleString('pt-BR',{maximumFractionDigits:1})}</b><p class="rlead ri" style="--d:.6s">de nota média, em ${st.notas.length} ${st.notas.length===1?'livro avaliado':'livros avaliados'}.</p><p class="rtx ri" style="--d:1s">Nota ${st.maxN} para:</p><div class="rrow ri" style="--d:1.3s">${best.slice(0,4).map(b=>rCover(b)).join('')}</div><p class="rsm ri" style="--d:1.6s">${best.slice(0,4).map(b=>esc(b.titulo)).join(' · ')}</p></div>`})}
+  if(st.T){const T=st.T;s.push({bg:'red',html:`<div class="rc"><span class="rey ri">Seu ritmo</span><b class="rnum ri" data-count="${T.dias}" style="--d:.2s">${T.dias}</b><p class="rlead ri" style="--d:.6s">dias com leitura anotada.</p><p class="rtx ri" style="--d:1s">Maior sequência: ${T.seq} dias seguidos. Seu dia favorito para ler: ${DOWL[T.dow]}.</p>${T.top.d?`<p class="rtx ri" style="--d:1.4s">Recorde: ${rnd(T.top.v)} páginas em ${fmtD(parseD(T.top.d))}.</p>`:''}</div>`})}
+  if(st.n>=3){
+    if(!top)s.push({bg:'paper',pick:true,html:retroPickHtml(st)});
+    else{[[2,'#3'],[1,'#2'],[0,'#1']].forEach(([k,lab])=>{const b=bk(top[k]),r=(b.resenha||'').trim();s.push({bg:k===0?'red':'paper',html:`<div class="rc rtop"><span class="rey ri">Seu top 3 · ${lab}</span><div class="rtc ri" style="--d:.2s">${rCover(b,'rcv big')}</div><h2 class="rh ri" style="--d:.6s">${esc(b.titulo)}</h2><p class="rtx ri" style="--d:.8s">${esc(b.autor||'')}${b.nota?` · ${stars(b.nota)}`:''}</p>${r?`<p class="rq ri" style="--d:1.1s">“${esc(r.length>150?r.slice(0,147).replace(/\s+\S*$/,'')+'…':r)}”</p>`:''}${k===0?'<button type="button" class="rlnk ri" data-rtrocar style="--d:1.6s">trocar o top 3</button>':''}</div>`})})}
+  }
+  s.push({bg:'ink',html:`<div class="rc"><span class="rey ri">Todos os ${st.n} de ${y}</span><div class="rmos ri m${st.n>20?'3':st.n>9?'2':'1'}" style="--d:.2s">${st.L.map(b=>rCover(b)).join('')}</div></div>`});
+  const t3=top?top.map(bk):st.L.slice().sort((a,b)=>(b.nota||0)-(a.nota||0)).slice(0,3);
+  s.push({bg:'red',final:true,html:`<div class="rc rfin"><span class="rey ri">Minha estante · ${y}</span><div class="rfg ri" style="--d:.2s"><div><b>${st.n}</b><span>livros</span></div><div><b>${nfr(st.pages)}</b><span>páginas</span></div>${st.meta?`<div><b>${batida?'✓':`${st.n}/${st.meta}`}</b><span>${batida?'meta batida':'da meta'}</span></div>`:''}${st.mediaN?`<div><b>${st.mediaN.toLocaleString('pt-BR',{maximumFractionDigits:1})}</b><span>nota média</span></div>`:''}</div>${t3.length?`<span class="rsm ri" style="--d:.6s">${top?'Meu top 3':'Destaques'}</span><div class="rrow r3 ri" style="--d:.8s">${t3.map(b=>`<figure>${rCover(b)}<figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div>`:''}${st.autores[0]&&st.autores[0][1].length>1?`<p class="rtx ri" style="--d:1.1s">Autor do ano: ${esc(st.autores[0][0])}</p>`:''}</div>`});
+  return s;
+}
+function retroPickHtml(st){const sel=R&&R.sel||[];return `<div class="rc rpick"><span class="rey">Seu top 3</span><h2 class="rh">Escolha os três livros do ano</h2><p class="rtx">Toque na ordem: primeiro o #1.</p><div class="rgrid">${st.L.map(b=>{const k=sel.indexOf(b.id);return `<button type="button" class="rgb${k>=0?' on':''}" data-rpick="${esc(b.id)}" aria-pressed="${k>=0}">${rCover(b)}${k>=0?`<i>${k+1}</i>`:''}</button>`}).join('')}</div><button type="button" class="pri rgo" data-rgo ${sel.length===3?'':'disabled'}>${sel.length===3?'Revelar meu top 3':`Faltam ${3-sel.length}`}</button></div>`}
+function openRetro(y){
+  const st=retroStats(y);R={y,st,i:0,sel:[],paused:false,elapsed:0,last:0};R.slides=retroSlides(st);
+  $('retro').classList.add('on');document.body.style.overflow='hidden';showSlide(0);
+}
+function closeRetro(){if(!R)return;cancelAnimationFrame(R.raf);R=null;$('retro').classList.remove('on');document.body.style.overflow=''}
+function showSlide(i){
+  if(!R)return;i=Math.max(0,Math.min(R.slides.length-1,i));R.i=i;const s=R.slides[i];
+  const el=$('rslide');el.className='rslide b-'+s.bg;el.innerHTML=s.html;
+  $('rbars').innerHTML=R.slides.map((_,k)=>`<i><b style="width:${k<i?100:0}%"></b></i>`).join('');
+  el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,t0=performance.now(),d=1200;const f=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-p,3)));n.textContent=nfr(v);if(p<1&&R)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  R.elapsed=0;R.last=performance.now();cancelAnimationFrame(R.raf);
+  $('rstage').dataset.bg=s.bg;const tick=t=>{if(!R)return;if(!R.paused&&!R.slides[R.i].pick&&!R.slides[R.i].final)R.elapsed+=t-R.last;R.last=t;const p=Math.min(1,R.elapsed/RDUR),b=$('rbars').children[R.i];if(b)b.firstChild.style.width=(R.slides[R.i].final?100:p*100)+'%';if(p>=1){showSlide(R.i+1);return}R.raf=requestAnimationFrame(tick)};
+  R.raf=requestAnimationFrame(tick);
+  $('rShare').classList.toggle('hide',!!s.pick);
+}
+async function shareSlide(){
+  if(!R)return;const btn=$('rShare'),old=btn.textContent;btn.disabled=true;btn.textContent='Gerando imagem…';R.paused=true;
+  try{
+    if(!window.html2canvas)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+    const el=$('rslide');el.classList.add('cap');
+    el.querySelectorAll('[data-count]').forEach(n=>n.textContent=nfr(+n.dataset.count));
+    await Promise.all([...el.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const cv=await html2canvas(el,{scale:1080/el.offsetWidth,useCORS:true,backgroundColor:null,logging:false});
+    el.classList.remove('cap');
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const file=new File([blob],`retrospectiva-${R.y}-${R.i+1}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`Minha estante ${R.y}`})}catch(e){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+  }catch(e){alertRetro('Não consegui gerar a imagem desta tela. Tente de novo.')}
+  finally{$('rslide').classList.remove('cap');btn.disabled=false;btn.textContent=old;if(R)R.paused=false}
+}
+function alertRetro(t){const m=$('rMsg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),3500)}
+$('retroBan').addEventListener('click',()=>openRetro(+$('retroBan').dataset.y));
+window.__retro={get R(){return R},show:i=>showSlide(i)};
+$('rClose').addEventListener('click',closeRetro);
+$('rShare').addEventListener('click',e=>{e.stopPropagation();shareSlide()});
+$('rslide').addEventListener('click',e=>{
+  if(!R)return;
+  const pk=e.target.closest('[data-rpick]');
+  if(pk){const id=pk.dataset.rpick,k=R.sel.indexOf(id);if(k>=0)R.sel.splice(k,1);else if(R.sel.length<3)R.sel.push(id);$('rslide').innerHTML=retroPickHtml(R.st);return}
+  if(e.target.closest('[data-rgo]')){if(R.sel.length!==3)return;S.metas.retro=S.metas.retro||{};S.metas.retro[R.y]=R.sel.slice();save();const i=R.i;R.slides=retroSlides(R.st);showSlide(i);return}
+  if(e.target.closest('[data-rtrocar]')){S.metas.retro=S.metas.retro||{};delete S.metas.retro[R.y];save();R.sel=[];R.slides=retroSlides(R.st);showSlide(R.slides.findIndex(s=>s.pick));return}
+});
+/* toque: esquerda volta, direita avança, segurar pausa */
+let rDown=0;
+$('rstage').addEventListener('pointerdown',e=>{if(!R||e.target.closest('button,a'))return;rDown=performance.now();R.paused=true});
+$('rstage').addEventListener('pointerup',e=>{if(!R||!rDown)return;const held=performance.now()-rDown;rDown=0;R.paused=false;if(held>350||R.slides[R.i].pick)return;
+  const r=$('rstage').getBoundingClientRect();if(e.clientX-r.left<r.width*0.3)showSlide(R.i-1);else showSlide(R.i+1)});
+$('rstage').addEventListener('pointerleave',()=>{if(R&&rDown){rDown=0;R.paused=false}});
+document.addEventListener('keydown',e=>{if(!R)return;if(e.key==='Escape')closeRetro();else if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();showSlide(R.i+1)}else if(e.key==='ArrowLeft')showSlide(R.i-1)});
+$('rPrev').addEventListener('click',e=>{e.stopPropagation();R&&showSlide(R.i-1)});
+$('rNext').addEventListener('click',e=>{e.stopPropagation();R&&showSlide(R.i+1)});
 
 /* ---------- Abas ---------- */
 function route(){
