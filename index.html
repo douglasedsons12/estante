@@ -246,10 +246,10 @@ select.uline{width:auto;padding-right:20px}
 @media(min-width:700px){.rstage{height:min(94dvh,177.78vw);border-radius:14px}}
 .rbars{position:absolute;top:2.6cqw;left:3cqw;right:3cqw;display:flex;gap:1cqw;z-index:3;pointer-events:none}
 .rbars i{flex:1;height:.7cqw;background:rgba(255,255,255,.38);border-radius:1cqw;overflow:hidden}.rbars b{display:block;height:100%;background:#fff}
-.rstage[data-bg=paper] .rbars i{background:rgba(0,0,0,.14)}.rstage[data-bg=paper] .rbars b{background:#161616}
+.rstage[data-light] .rbars i{background:rgba(0,0,0,.14)}.rstage[data-light] .rbars b{background:#161616}
 .rtop2{position:absolute;top:5.5cqw;right:3cqw;z-index:3;display:flex;gap:2cqw}
 .rtop2 button{min-height:0;height:8.5cqw;padding:0 3.6cqw;font-size:3.4cqw;border:0;border-radius:999px;background:rgba(0,0,0,.28);color:#fff}
-.rstage[data-bg=paper] .rtop2 button{background:rgba(0,0,0,.07);color:#161616}
+.rstage[data-light] .rtop2 button{background:rgba(0,0,0,.07);color:#161616}
 .rnav{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
 @media(max-width:699px){.rnav{display:none}}
 .rsty{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;color:#161616;border-radius:4cqw 4cqw 0 0;padding:5cqw 6cqw 6cqw;box-shadow:0 -2cqw 6cqw rgba(0,0,0,.25);transform:translateY(105%);transition:transform .3s ease}
@@ -261,11 +261,12 @@ select.uline{width:auto;padding-right:20px}
 .rsty .ly{display:flex;gap:2cqw;flex-wrap:wrap}.rsty .ly button{min-height:9cqw;padding:0 4cqw;font-size:3.4cqw;border-radius:999px;border:.3cqw solid #ddd;background:#fff;color:#161616}
 .rsty .ly button[aria-pressed=true]{background:#161616;color:#fff;border-color:#161616}
 .rsty .ok{display:block;width:100%;margin-top:5cqw;min-height:10cqw;font-size:3.8cqw;border-radius:999px;background:#161616;color:#fff;border:0}
-.rfin .rlist2{columns:2;column-gap:5cqw;margin:2cqw 0 0;padding:0;list-style:none;font-size:3.3cqw;line-height:1.3}.rlist2 li{break-inside:avoid;display:flex;gap:1.6cqw;padding:.9cqw 0;border-bottom:.2cqw solid rgba(255,255,255,.2)}.rlist2 li span{opacity:.6;min-width:4.5cqw}
+.rl3 li{align-items:center;padding:0;height:var(--rh);box-sizing:border-box}.rl3 .rcv{width:calc(var(--ch)/1.5);height:var(--ch);border-radius:.6cqw;box-shadow:none}.rl3 .rph b{font-size:1.4cqw}.rl3 .rph span{display:none}.rl3 em{font-style:normal;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rfin .rlist2{columns:2;column-gap:5cqw;margin:2cqw 0 0;padding:0;list-style:none;font-size:3.3cqw;line-height:1.3}.rlist2 li{break-inside:avoid;display:flex;gap:1.6cqw;padding:.9cqw 0;border-bottom:.2cqw solid var(--ln)}.rlist2 li span{opacity:.6;min-width:4.5cqw}
 .rbig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw;margin-top:3cqw}.rbig3 figure{margin:0}.rbig3 .rcv{width:100%;height:auto;aspect-ratio:2/3}.rbig3 figcaption{margin-top:2cqw;font:600 4cqw/1.1 "Cormorant Garamond",Georgia,serif}.rbig3 .num{display:block;font:700 7cqw/1 "Cormorant Garamond",Georgia,serif;opacity:.85;margin-bottom:1cqw}
 .rmsg{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;z-index:4;background:#161616;color:#fff;border-radius:2cqw;padding:3cqw 4cqw;font-size:3.6cqw;opacity:0;transition:opacity .3s;pointer-events:none}.rmsg.on{opacity:1}
 .rslide{position:absolute;inset:0;display:flex;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif}
-.rstage{--ab:#c8102e;--af:#fff;--pb:#fff;--pf:#161616;--pa:#c8102e;--pm:#eadede;--kb:#161616;--kf:#fff;--ka:#ff4d5e}
+.rstage{--ln:rgba(255,255,255,.35);--ab:#c8102e;--af:#fff;--pb:#fff;--pf:#161616;--pa:#c8102e;--pm:#eadede;--kb:#161616;--kf:#fff;--ka:#ff4d5e}
 .b-paper{background:var(--pb);color:var(--pf)}.b-red{background:var(--ab);color:var(--af)}.b-ink{background:var(--kb);color:var(--kf)}
 .rc{display:flex;flex-direction:column;justify-content:center;gap:2.6cqw;width:100%;padding:17cqw 9cqw 13cqw;box-sizing:border-box}
 .rey{font-size:3.3cqw;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
@@ -307,7 +308,7 @@ select.uline{width:auto;padding-right:20px}
 .cap .rlnk{display:none}
 
 .rfin{justify-content:flex-start;padding:15cqw 9cqw 8cqw;gap:3cqw}
-.rfg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;padding:3cqw 0 4cqw;border-bottom:.3cqw solid rgba(255,255,255,.35)}
+.rfg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;padding:3cqw 0 4cqw;border-bottom:.3cqw solid var(--ln)}
 .rfg3 div{min-width:0}.rfg3 b{display:block;font:700 11cqw/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}.rfg3 span{display:block;margin-top:1cqw;font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
 .rt3>.rsm{display:block;margin-bottom:2cqw;letter-spacing:.12em;text-transform:uppercase;font-size:2.9cqw;opacity:.9}
 .rt3>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw}
@@ -1348,10 +1349,12 @@ const RTEMAS=[
  {id:'noite',n:'Noite',v:{ab:'#0f1b33',af:'#f1e3c2',pb:'#f1e3c2',pf:'#0f1b33',pa:'#9a6b14',pm:'#dfcfa8',kb:'#070d1a',kf:'#f1e3c2',ka:'#e0b84a'}},
  {id:'verde',n:'Verde',v:{ab:'#1f3b2d',af:'#efe6d2',pb:'#efe6d2',pf:'#1f3b2d',pa:'#2f6b4a',pm:'#d8d0b9',kb:'#142219',kf:'#efe6d2',ka:'#9cc9a4'}},
  {id:'rosa',n:'Rosa',v:{ab:'#e8a5b0',af:'#3a0d16',pb:'#fdf0f2',pf:'#3a0d16',pa:'#c2185b',pm:'#f3d3da',kb:'#3a0d16',kf:'#fdf0f2',ka:'#f4a6b8'}},
+ {id:'branco',n:'Branco',v:{ab:'#fff',af:'#c8102e',pb:'#fff',pf:'#c8102e',pa:'#c8102e',pm:'#f6d5da',kb:'#fff',kf:'#c8102e',ka:'#c8102e',ln:'rgba(200,16,46,.25)'}},
  {id:'mono',n:'P&B',v:{ab:'#161616',af:'#fff',pb:'#fff',pf:'#161616',pa:'#161616',pm:'#e4e4e4',kb:'#2a2a2a',kf:'#fff',ka:'#fff'}}];
 const RLAYOUTS=[['capas','Capas'],['lista','Lista'],['top3','Só o top 3']];
 function retroEst(){const e=(S.metas.retroEst)||{};return {tema:RTEMAS.find(t=>t.id===e.tema)?e.tema:'vermelho',layout:RLAYOUTS.some(l=>l[0]===e.layout)?e.layout:'capas'}}
-function applyTema(){const t=RTEMAS.find(x=>x.id===retroEst().tema),st=$('rstage');for(const[k,v]of Object.entries(t.v))st.style.setProperty('--'+k,v)}
+function applyTema(){const t=RTEMAS.find(x=>x.id===retroEst().tema),st=$('rstage');st.style.setProperty('--ln','rgba(255,255,255,.35)');for(const[k,v]of Object.entries(t.v))st.style.setProperty('--'+k,v)}
+function lightBg(bg){const t=RTEMAS.find(x=>x.id===retroEst().tema).v,c=t[{paper:'pb',red:'ab',ink:'kb'}[bg]]||'#000';let h=c.slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>160}
 function renderSty(){const e=retroEst();$('rSty').innerHTML=`<h4>Cores</h4><div class="sw">${RTEMAS.map(t=>`<button type="button" data-tema="${t.id}" aria-pressed="${t.id===e.tema}"><i><b style="background:${t.v.ab}"></b><b style="background:${t.v.pb}"></b><b style="background:${t.v.kb}"></b></i>${t.n}</button>`).join('')}</div><h4>Cartão final</h4><div class="ly">${RLAYOUTS.map(([k,n])=>`<button type="button" data-layout="${k}" aria-pressed="${k===e.layout}">${n}</button>`).join('')}</div><button type="button" class="ok" data-styok>Pronto</button>`}
 function setEst(k,v){S.metas.retroEst=Object.assign({},retroEst(),{[k]:v});save();applyTema();renderSty();if(R){const i=R.i;R.slides=retroSlides(R.st);showSlide(k==='layout'?R.slides.length-1:i);R.paused=true}}
 function retroTop(y){const t=((S.metas.retro||{})[y]||[]).filter(id=>S.books.some(b=>b.id===id));return t.length===3?t:null}
@@ -1380,7 +1383,7 @@ function retroSlides(st){
   s.push({bg:'red',final:true,html:`<div class="rc rfin"><span class="rey ri">Minha estante · ${y}</span>
     <div class="rfg3 ri" style="--d:.2s"><div><b>${st.n}</b><span>${st.n===1?'livro':'livros'}</span></div><div><b>${nfr(st.pages)}</b><span>páginas</span></div>${mm?`<div><b>${isPm?Math.round(mv/mm*100)+'%':`${mv}/${mm}`}</b><span>${ok?'meta batida':'da meta'}</span></div>`:''}</div>
     ${t3f&&LY==='top3'?`<div class="rbig3 ri" style="--d:.4s">${t3f.map((b,k)=>`<figure><span class="num">#${k+1}</span>${rCover(b)}<figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div>`:''}${t3f&&LY!=='top3'?`<div class="rt3 ri" style="--d:.4s"><span class="rsm">Meu top 3</span><div>${t3f.map((b,k)=>`<figure><div class="rt3c">${rCover(b)}<i>${k+1}</i></div><figcaption>${esc(b.titulo)}</figcaption></figure>`).join('')}</div></div>`:''}
-    ${LY==='capas'?`<div class="rmosf ri" style="--d:.6s;grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.L.map(b=>rCover(b)).join('')}</div>`:LY==='lista'?`<ol class="rlist2 ri" style="--d:.6s;font-size:${st.n>36?2.5:st.n>24?2.9:3.3}cqw">${st.L.map((b,k)=>`<li><span>${k+1}</span>${esc(b.titulo)}</li>`).join('')}</ol>`:`${st.n>3?`<p class="rtx ri" style="--d:.6s">e mais ${st.n-3} livros lidos em ${y}.</p>`:''}`}${st.n>=3?`<button type="button" class="rlnk ri" data-rtrocar style="--d:1s;align-self:center">${t3f?'trocar o top 3':'escolher o top 3'}</button>`:''}</div>`});
+    ${LY==='capas'?`<div class="rmosf ri" style="--d:.6s;grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.L.map(b=>rCover(b)).join('')}</div>`:LY==='lista'?(()=>{const nc=st.n>24?3:2,rows=Math.ceil(st.n/nc),rh=Math.min(15,(t3f?68:110)/rows),ch=Math.max(2.5,rh-1.2),fs=Math.max(2,Math.min(3.6,rh*.32));return `<ol class="rlist2 rl3 ri" style="--d:.6s;font-size:${fs.toFixed(2)}cqw;--ch:${ch.toFixed(2)}cqw;--rh:${rh.toFixed(2)}cqw;columns:${nc}">${st.L.map((b,k)=>`<li>${rCover(b)}<span>${k+1}</span><em>${esc(b.titulo)}</em></li>`).join('')}</ol>`})():`${st.n>3?`<p class="rtx ri" style="--d:.6s">e mais ${st.n-3} livros lidos em ${y}.</p>`:''}`}${st.n>=3?`<button type="button" class="rlnk ri" data-rtrocar style="--d:1s;align-self:center">${t3f?'trocar o top 3':'escolher o top 3'}</button>`:''}</div>`});
   return s;
 }
 function retroPickHtml(st){const sel=R&&R.sel||[],nSel=sel.filter(Boolean).length;return `<div class="rc rpick"><span class="rey">Seu top 3</span><h2 class="rh">Escolha os três livros do ano</h2><p class="rtx">${nSel&&nSel<3||R&&R.editing?'Toque num livro marcado para tirar, e em outro para pôr no lugar.':'Toque na ordem: primeiro o #1.'}</p><div class="rgrid">${st.L.map(b=>{const k=sel.indexOf(b.id);return `<button type="button" class="rgb${k>=0?' on':''}" data-rpick="${esc(b.id)}" aria-pressed="${k>=0}">${rCover(b)}${k>=0?`<i>${k+1}</i>`:''}</button>`}).join('')}</div><button type="button" class="pri rgo" data-rgo ${nSel===3?'':'disabled'}>${nSel===3?'Revelar meu top 3':`Faltam ${3-nSel}`}</button></div>`}
@@ -1395,7 +1398,7 @@ function showSlide(i){
   $('rbars').innerHTML=R.slides.map((_,k)=>`<i><b style="width:${k<i?100:0}%"></b></i>`).join('');
   el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,t0=performance.now(),d=1200;const f=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-p,3)));n.textContent=nfr(v);if(p<1&&R)requestAnimationFrame(f)};requestAnimationFrame(f)});
   R.elapsed=0;R.last=performance.now();cancelAnimationFrame(R.raf);
-  $('rstage').dataset.bg=s.bg;const tick=t=>{if(!R)return;if(!R.paused&&!R.slides[R.i].pick&&!R.slides[R.i].final)R.elapsed+=t-R.last;R.last=t;const p=Math.min(1,R.elapsed/RDUR),b=$('rbars').children[R.i];if(b)b.firstChild.style.width=(R.slides[R.i].final?100:p*100)+'%';if(p>=1){showSlide(R.i+1);return}R.raf=requestAnimationFrame(tick)};
+  $('rstage').dataset.bg=s.bg;$('rstage').toggleAttribute('data-light',lightBg(s.bg));const tick=t=>{if(!R)return;if(!R.paused&&!R.slides[R.i].pick&&!R.slides[R.i].final)R.elapsed+=t-R.last;R.last=t;const p=Math.min(1,R.elapsed/RDUR),b=$('rbars').children[R.i];if(b)b.firstChild.style.width=(R.slides[R.i].final?100:p*100)+'%';if(p>=1){showSlide(R.i+1);return}R.raf=requestAnimationFrame(tick)};
   R.raf=requestAnimationFrame(tick);
   $('rShare').classList.toggle('hide',!!s.pick);
 }
